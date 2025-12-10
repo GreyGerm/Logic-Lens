@@ -39,6 +39,7 @@
                 y
                 <span class="text-transparent z-20 bg-clip-text bg-linear-to-r from-blue-600 to-purple-600">algoritmos</span>
               </h1>
+              <br>
               <p class="text-lg z-20 text-gray-600 leading-relaxed self-start">
                 Aqui aprenderas las estructuras de datos basicas y los algoritmos mas populares mediante lecciones interactivas,
                  resolviendo ejercicios y construyendo una gran base en los fundamentos de la programacion.
@@ -47,7 +48,7 @@
             <div class="flex flex-col sm:flex-row gap-4">
               <router-link
                 to="/theory"
-                class="inline-block px-8 py-4 bg-linear-to-r from-blue-600 to-purple-600 text-white font-semibold rounded-lg hover:shadow-lg transition-all duration-300 transform hover:scale-105 text-center"
+                class="inline-block px-8 py-4 bg-blue-600 text-white font-semibold rounded-lg hover:shadow-lg transition-all duration-300 text-center"
               >
                 Comienza tu aprendizaje
               </router-link>
@@ -61,42 +62,16 @@
             <div class="flex items-center gap-8 pt-8">
               <div class="flex items-center gap-2">
                 <span class="text-3xl font-bold text-blue-600">10+</span>
-                <p class="text-sm text-gray-600">Learning Resources</p>
+                <p class="text-sm text-gray-600">Recursos de aprendizaje</p>
               </div>
               <div class="flex items-center gap-2">
-                <span class="text-3xl font-bold text-purple-600">100+</span>
-                <p class="text-sm text-gray-600">Practice Problems</p>
+                <span class="text-3xl font-bold text-purple-600">50+</span>
+                <p class="text-sm text-gray-600">Problemas practicos</p>
               </div>
             </div>
           </div>
-          <div class="order-1 lg:order-2 flex justify-center">
-            <div class="relative w-full max-w-md">
-              <div class="absolute inset-0 bg-gradient-to-r from-blue-400 to-purple-400 rounded-3xl blur-3xl opacity-20"></div>
-              <div class="relative bg-gradient-to-br from-blue-100 to-purple-100 rounded-3xl p-8 border border-blue-200">
-                <div class="space-y-4">
-                  <div class="flex justify-between items-center">
-                    <div class="w-12 h-12 bg-blue-600 rounded-lg"></div>
-                    <div class="w-8 h-8 bg-purple-600 rounded-full"></div>
-                  </div>
-                  <div class="space-y-2">
-                    <div class="h-3 bg-gray-300 rounded w-3/4"></div>
-                    <div class="h-3 bg-gray-300 rounded w-2/3"></div>
-                    <div class="h-3 bg-gray-300 rounded w-4/5"></div>
-                  </div>
-                  <div class="grid grid-cols-2 gap-4 pt-8">
-                    <div class="bg-white rounded-lg p-4 border border-blue-200">
-                      <div class="h-4 bg-gray-300 rounded mb-2"></div>
-                      <div class="h-3 bg-gray-200 rounded"></div>
-                    </div>
-                    <div class="bg-white rounded-lg p-4 border border-purple-200">
-                      <div class="h-4 bg-gray-300 rounded mb-2"></div>
-                      <div class="h-3 bg-gray-200 rounded"></div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
+          
+          
         </div>
       </div>
     </section>

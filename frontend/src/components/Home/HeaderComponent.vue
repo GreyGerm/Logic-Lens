@@ -10,7 +10,7 @@
 <template>
 
   <!--Creacion del header-->
-  <header class="sticky top-0 z-50 bg-gray-100 border-b border-gray-200 shadow-sm">
+  <header class="top-0 z-50 bg-gray-100 border-b border-gray-200 shadow-sm">
     <nav class="max-w-svw px-4 md:px-6 lg:px-8 py-4 flex justify-between items-center">
 
       <AppLogo/>

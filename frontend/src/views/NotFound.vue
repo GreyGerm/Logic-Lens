@@ -1,9 +1,9 @@
 <template>
-  <div class="min-h-screen bg-linear-to-br from-blue-50 via-purple-50 to-pink-50 flex items-center justify-center py-12 px-4 md:px-6 lg:px-8">
+  <div class="min-h-full bg-linear-to-br from-blue-50 via-purple-50 to-pink-50 flex items-center justify-center py-52 px-4 md:px-6 lg:px-8">
     <!-- Animated background elements -->
     <div class="absolute inset-0 overflow-hidden pointer-events-none">
-      <div class="absolute top-0 right-0 w-96 h-96 bg-gradient-to-br from-blue-200 to-transparent rounded-full blur-3xl opacity-20 -mr-20 -mt-20"></div>
-      <div class="absolute bottom-0 left-0 w-96 h-96 bg-gradient-to-tr from-purple-200 to-transparent rounded-full blur-3xl opacity-20 -ml-20 -mb-20"></div>
+      <div class="absolute top-0 right-0 w-200 h-200 bg-linear-to-br from-blue-900 to-transparent rounded-full blur-3xl opacity-30 -mr-20 -mt-20"></div>
+      <div class="absolute bottom-0 left-0 w-200 h-200 bg-linear-to-tr from-purple-900 to-transparent rounded-full blur-3xl opacity-30 -ml-20 -mb-20"></div>
     </div>
 
     <div class="relative z-10 w-full max-w-2xl">
@@ -66,6 +66,7 @@
 </template>
 
 <style scoped>
+  /* Estilos para animar el texto */
 @keyframes bounce {
   0%, 100% {
     transform: translateY(0);

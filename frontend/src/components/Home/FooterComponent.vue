@@ -8,7 +8,7 @@
           <!-- Brand -->
           <div>
             <AppLogo scheme="monochrome-light"/>
-            <p class="text-gray-400 text-sm">Master data structures with interactive learning and practice problems.</p>
+            <p class="text-gray-400 text-sm">Domina las estructuras de datos con un aprendizaje interactivo y practicando problemas.</p>
           </div>
 
           <!-- Learning -->
@@ -16,7 +16,7 @@
             <h4 class="text-white font-semibold mb-4">Aprendizaje</h4>
             <ul class="space-y-2">
               <li><router-link to="/theory" class="hover:text-blue-400 transition-colors">Teoría</router-link></li>
-              <li><router-link to="/problems" class="hover:text-blue-400 transition-colors">Problemas</router-link></li>
+              <li><router-link to="/problems-set" class="hover:text-blue-400 transition-colors">Problemas</router-link></li>
               <li><a href="#" class="hover:text-blue-400 transition-colors">Tutoriales</a></li>
               <li><a href="#" class="hover:text-blue-400 transition-colors">Visualizaciones</a></li>
             </ul>

@@ -1,5 +1,7 @@
 <template>
+    <!--Vista de escritorio del Header-->
     <div class="hidden md:flex items-center gap-8">
+        
         <RouterLink to="/problems-set" class="text-gray-800 hover:text-blue-600 transition:transition-colors duration-300">
             Problemas
         </RouterLink>
