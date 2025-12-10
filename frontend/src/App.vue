@@ -1,18 +1,29 @@
 <script setup>
+  /**
+ * @fileoverview App.vue es el componente de layout principal de la aplicación
+ * Define la estructura global con el header, main, footer y maneja el enrutamiento
+ */
+
+ //Importaciones necesarias para el App.vue
 import { RouterView } from 'vue-router';
 import HeaderView from '@/components/Home/HeaderComponent.vue';
 import FooterView from '@/components/Home/FooterComponent.vue';
 </script>
 
 <template>
-  <body class="min-h-screen flex flex-col">
+  <div class="min-h-screen flex flex-col">
+
+    <!--Header siempre visible-->
     <HeaderView/>
-    <!--main content-->
+
+    <!--Contenido principal-->
     <main class="grow"> 
       <RouterView/>
     </main>
+
+    <!--Footer Siempre Visible-->
     <FooterView/>
-  </body>
+  </div>
 </template>
 
 <style scoped>

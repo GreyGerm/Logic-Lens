@@ -1,9 +1,11 @@
 <template>
-  <div class="min-h-screen bg-gradient-to-br from-blue-50 via-purple-50 to-pink-50 flex items-center justify-center py-12 px-4 md:px-6 lg:px-8">
+  <div class="min-h-screen bg-linear-to-br from-blue-50 via-purple-50 to-pink-50 flex items-center justify-center py-12 px-4 md:px-6 lg:px-8">
     <div class="w-full max-w-2xl">
+
       <!-- Main Container with unified buttons and form -->
       <div class="space-y-0">
-        <!-- Login Button/Panel -->
+
+        <!-- Inicio de sesion Button/Panel -->
         <div
           class="rounded-t-2xl border-2 border-b-0 border-gray-100 shadow-xl overflow-hidden transition-all duration-500 ease-out"
           :class="isLogin ? 'bg-white' : 'bg-gradient-to-r from-blue-600 to-purple-600 h-14'"
@@ -24,12 +26,10 @@
             <!-- Header -->
             <div class="text-center mb-6">
               <router-link to="/" class="inline-block mb-4">
-                <div class="font-bold text-3xl text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-purple-600 font-mono tracking-wider">
-                  [ L ]
-                </div>
+                <AppLogo :show-text="false" icon-size-class="w-24 h-24"/>
               </router-link>
-              <h1 class="text-2xl md:text-3xl font-bold text-gray-900 mb-2">Welcome Back</h1>
-              <p class="text-gray-600">Sign in to your account to continue learning</p>
+              <h1 class="text-6xl md:text-3xl font-bold text-gray-900 mb-2">Bienvenido</h1>
+              <p class="text-gray-600">Inicia sesion con tu cuenta para continuar aprendiendo</p>
             </div>
 
             <!-- Form -->
@@ -45,8 +45,8 @@
                   placeholder="you@example.com"
                   class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200 text-gray-900 placeholder:text-gray-400"
                 />
-              </div>
-
+            </div>
+                
               <!-- Password Field -->
               <div>
                 <label for="password" class="block text-sm font-medium text-gray-700 mb-2">Password</label>
@@ -75,9 +75,9 @@
 
               <!-- Divider -->
               <div class="my-4 flex items-center gap-4">
-                <div class="flex-grow border-t border-gray-200"></div>
+                <div class="grow border-t border-gray-200"></div>
                 <span class="text-sm text-gray-500">or</span>
-                <div class="flex-grow border-t border-gray-200"></div>
+                <div class="grow border-t border-gray-200"></div>
               </div>
 
               <!-- Social Sign-In Buttons -->
@@ -108,6 +108,11 @@
           </div>
         </div>
 
+
+
+
+
+
         <!-- Register Button/Panel -->
         <div
           class="rounded-b-2xl border-2 border-t-0 border-gray-100 shadow-xl overflow-hidden transition-all duration-500 ease-out"
@@ -129,9 +134,7 @@
             <!-- Header -->
             <div class="text-center mb-6">
               <router-link to="/" class="inline-block mb-4">
-                <div class="font-bold text-3xl text-transparent bg-clip-text bg-gradient-to-r from-purple-600 to-pink-600 font-mono tracking-wider">
-                  [ L ]
-                </div>
+                <AppLogo/>
               </router-link>
               <h1 class="text-2xl md:text-3xl font-bold text-gray-900 mb-2">Create Account</h1>
               <p class="text-gray-600">Join us to start mastering data structures</p>
@@ -221,9 +224,9 @@
 
               <!-- Divider -->
               <div class="my-4 flex items-center gap-4">
-                <div class="flex-grow border-t border-gray-200"></div>
+                <div class="grow border-t border-gray-200"></div>
                 <span class="text-sm text-gray-500">or</span>
-                <div class="flex-grow border-t border-gray-200"></div>
+                <div class="grow border-t border-gray-200"></div>
               </div>
 
               <!-- Social Sign-Up Buttons -->
@@ -269,6 +272,8 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import { useRouter } from 'vue-router'
+
+import AppLogo from '@/components/Home/Header/AppLogo.vue'
 
 interface FormData {
   email: string

@@ -3,11 +3,9 @@
 
 </script>
 <template>
-  <main class="min-h-screen, bg-white">
+  <div class="bg-white">
     <!--Seccion HERO-->
     <SectionHero/>
-      <div class="absolute inset-0 z-0 pointer-events-none">
-        <canvas ref="canvasRef"></canvas>
-      </div>
-  </main>
+      
+  </div>
 </template>

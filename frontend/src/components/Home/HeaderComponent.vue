@@ -8,6 +8,7 @@
 </script>
 
 <template>
+
   <!--Creacion del header-->
   <header class="sticky top-0 z-50 bg-gray-100 border-b border-gray-200 shadow-sm">
     <nav class="max-w-svw px-4 md:px-6 lg:px-8 py-4 flex justify-between items-center">
@@ -35,25 +36,27 @@
           class="block px-4 py-2 text-gray-700 hover:text-blue-600 font-medium transition-colors duration-300 rounded-lg hover:bg-gray-50"
           @click="mobileMenu = false"
         >
-          Theory & Documentation
+          Teoría y documentación
         </router-link>
         <router-link
           to="/problem-set"
           class="block px-4 py-2 text-gray-700 hover:text-blue-600 font-medium transition-colors duration-300 rounded-lg hover:bg-gray-50"
           @click="mobileMenuOpen = false"
         >
-          Practice Problems
+          Practicar ejercicios
         </router-link>
         <router-link
           to="/faq"
           class="block px-4 py-2 text-gray-700 hover:text-blue-600 font-medium transition-colors duration-300 rounded-lg hover:bg-gray-50"
           @click="mobileMenuOpen = false"
         >
-          FAQ
+          Preguntas frecuentes
         </router-link>
-        <button class="w-full px-4 py-2 bg-inear-to-r from-blue-600 to-purple-600 text-white font-semibold rounded-lg hover:shadow-lg transition-all duration-300">
-          Sign In
-        </button>
+        <router-link to="/auth">
+          <button class="w-full px-4 py-2 bg-inear-to-r from-blue-600 to-purple-600 text-white font-semibold rounded-lg hover:shadow-lg transition-all duration-300">
+            Iniciar Sesion
+          </button>
+        </router-link>
       </div>
     </div>
   </header>

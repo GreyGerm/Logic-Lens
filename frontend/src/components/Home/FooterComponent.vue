@@ -2,23 +2,23 @@
   import AppLogo from '@/components/Home/Header/AppLogo.vue'
 </script>
 <template>
-    <footer class="bg-gray-900 text-gray-300 mt-20">
+    <footer class="bg-gray-900 text-gray-300">
       <div class="mx-auto max-w-7xl px-4 md:px-6 lg:px-8 py-16">
         <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
           <!-- Brand -->
           <div>
-            <AppLogo/>
+            <AppLogo scheme="monochrome-light"/>
             <p class="text-gray-400 text-sm">Master data structures with interactive learning and practice problems.</p>
           </div>
 
           <!-- Learning -->
           <div>
-            <h4 class="text-white font-semibold mb-4">Learning</h4>
+            <h4 class="text-white font-semibold mb-4">Aprendizaje</h4>
             <ul class="space-y-2">
-              <li><router-link to="/theory" class="hover:text-blue-400 transition-colors">Theory</router-link></li>
-              <li><router-link to="/problems" class="hover:text-blue-400 transition-colors">Problems</router-link></li>
-              <li><a href="#" class="hover:text-blue-400 transition-colors">Tutorials</a></li>
-              <li><a href="#" class="hover:text-blue-400 transition-colors">Visualizations</a></li>
+              <li><router-link to="/theory" class="hover:text-blue-400 transition-colors">Teoría</router-link></li>
+              <li><router-link to="/problems" class="hover:text-blue-400 transition-colors">Problemas</router-link></li>
+              <li><a href="#" class="hover:text-blue-400 transition-colors">Tutoriales</a></li>
+              <li><a href="#" class="hover:text-blue-400 transition-colors">Visualizaciones</a></li>
             </ul>
           </div>
 
@@ -37,9 +37,9 @@
           <div>
             <h4 class="text-white font-semibold mb-4">Legal</h4>
             <ul class="space-y-2">
-              <li><a href="#" class="hover:text-blue-400 transition-colors">Privacy</a></li>
-              <li><a href="#" class="hover:text-blue-400 transition-colors">Terms</a></li>
-              <li><a href="#" class="hover:text-blue-400 transition-colors">About</a></li>
+              <li><a href="#" class="hover:text-blue-400 transition-colors">Privacidad</a></li>
+              <li><a href="#" class="hover:text-blue-400 transition-colors">Terminos y condiciones</a></li>
+              <li><a href="#" class="hover:text-blue-400 transition-colors">Sobre nosotros</a></li>
               
             </ul>
           </div>
