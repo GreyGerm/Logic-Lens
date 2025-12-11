@@ -9,8 +9,8 @@ const { formData, passwordsMatch, handleSubmit } = useRegisterForm();
     <!-- Header -->
     <div class="text-center">
       <AppLogo :showText="false" class="inline-block" iconSizeClass="w-24 h-24" />
-      <h1 class="text-2xl md:text-3xl font-bold text-gray-900 mb-2">Create Account</h1>
-      <p class="text-gray-600">Join us to start mastering data structures</p>
+      <h1 class="text-2xl md:text-3xl font-bold text-gray-900 mb-2">Crea una cuenta</h1>
+      <p class="text-gray-600">Únete a la plataforma para empezar a dominar las estructuras de datos</p>
     </div>
 
     <!-- Form -->
@@ -18,7 +18,7 @@ const { formData, passwordsMatch, handleSubmit } = useRegisterForm();
       <!-- Name and Last Name Row -->
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div>
-          <label for="firstName" class="block text-sm font-medium text-gray-700 mb-2">First Name</label>
+          <label for="firstName" class="block text-sm font-medium text-gray-700 mb-2">Nombre</label>
           <input
             id="firstName"
             v-model="formData.firstName"
@@ -29,7 +29,7 @@ const { formData, passwordsMatch, handleSubmit } = useRegisterForm();
           />
         </div>
         <div>
-          <label for="lastName" class="block text-sm font-medium text-gray-700 mb-2">Last Name</label>
+          <label for="lastName" class="block text-sm font-medium text-gray-700 mb-2">Apellido</label>
           <input
             id="lastName"
             v-model="formData.lastName"
@@ -43,7 +43,7 @@ const { formData, passwordsMatch, handleSubmit } = useRegisterForm();
 
       <!-- Birthday Field -->
       <div>
-        <label for="birthday" class="block text-sm font-medium text-gray-700 mb-2">Date of Birth</label>
+        <label for="birthday" class="block text-sm font-medium text-gray-700 mb-2">Fecha de nacimiento</label>
         <input
           id="birthday"
           v-model="formData.birthday"
@@ -55,39 +55,37 @@ const { formData, passwordsMatch, handleSubmit } = useRegisterForm();
 
       <!-- Email Field -->
       <div>
-        <label for="reg-email" class="block text-sm font-medium text-gray-700 mb-2">Email Address</label>
+        <label for="reg-email" class="block text-sm font-medium text-gray-700 mb-2">Dirección de email</label>
         <input
           id="reg-email"
           v-model="formData.email"
           type="email"
           required
-          placeholder="you@example.com"
+          placeholder="tu_cuenta@email.com"
           class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all duration-200 text-gray-900 placeholder:text-gray-400"
         />
       </div>
 
       <!-- Password Field -->
       <div>
-        <label for="reg-password" class="block text-sm font-medium text-gray-700 mb-2">Password</label>
+        <label for="reg-password" class="block text-sm font-medium text-gray-700 mb-2">Contraseña</label>
         <input
           id="reg-password"
           v-model="formData.password"
           type="password"
           required
-          placeholder="••••••••"
           class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all duration-200 text-gray-900 placeholder:text-gray-400"
         />
       </div>
 
       <!-- Confirm Password Field -->
       <div class="space-y-2">
-        <label for="confirmPassword" class="block text-sm font-medium text-gray-700 mb-2">Confirm Password</label>
+        <label for="confirmPassword" class="block text-sm font-medium text-gray-700 mb-2">Confimar contraseña</label>
         <input
           id="confirmPassword"
           v-model="formData.confirmPassword"
           type="password"
           required
-          placeholder="••••••••"
           class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all duration-200 text-gray-900 placeholder:text-gray-400"
         />
         <p v-if="formData.password && formData.confirmPassword && !passwordsMatch" class="text-sm text-red-500">
@@ -100,13 +98,15 @@ const { formData, passwordsMatch, handleSubmit } = useRegisterForm();
         type="submit"
         class="w-full px-6 py-3 bg-linear-to-r from-purple-600 to-pink-600 text-white font-semibold rounded-lg hover:shadow-lg transition-all duration-300 transform hover:scale-105"
       >
-        Create Account
+        Crear cuenta
       </button>
 
       <!-- Divider -->
       <div class="my-4 flex items-center gap-4">
         <div class="grow border-t border-gray-200"></div>
-        <span class="text-sm text-gray-500">or</span>
+        <span class="text-sm text-gray-500">
+          o
+        </span>
         <div class="grow border-t border-gray-200"></div>
       </div>
 
@@ -138,9 +138,9 @@ const { formData, passwordsMatch, handleSubmit } = useRegisterForm();
 
     <!-- Sign In Link -->
     <p class="text-center text-sm text-gray-600">
-      Already have an account?
+      ¿Ya tienes una cuenta?
       <button @click="$emit('switchToLogin')" class="text-purple-600 hover:text-purple-700 font-semibold transition-colors">
-        Sign in
+        Inicia sesión
       </button>
     </p>
   </div>

@@ -30,7 +30,7 @@
         <!-- Filters and Stats -->
         <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 mb-10">
           <div class="space-y-2">
-            <p class="text-sm text-gray-600">Total Problems</p>
+            <p class="text-sm text-gray-600">Problemas totales</p>
             <p class="text-3xl font-bold text-gray-900">{{ problems.length }}</p>
           </div>
           <div class="flex gap-4">
@@ -38,19 +38,19 @@
               <div class="flex items-center justify-center w-12 h-12 rounded-full bg-green-100 mb-2">
                 <span class="text-lg font-bold text-green-700">{{ easyCount }}</span>
               </div>
-              <p class="text-xs text-gray-600">Easy</p>
+              <p class="text-xs text-gray-600">Fácil</p>
             </div>
             <div class="text-center">
               <div class="flex items-center justify-center w-12 h-12 rounded-full bg-yellow-100 mb-2">
                 <span class="text-lg font-bold text-yellow-700">{{ mediumCount }}</span>
               </div>
-              <p class="text-xs text-gray-600">Medium</p>
+              <p class="text-xs text-gray-600">Medio</p>
             </div>
             <div class="text-center">
               <div class="flex items-center justify-center w-12 h-12 rounded-full bg-red-100 mb-2">
                 <span class="text-lg font-bold text-red-700">{{ hardCount }}</span>
               </div>
-              <p class="text-xs text-gray-600">Hard</p>
+              <p class="text-xs text-gray-600">Dificil</p>
             </div>
           </div>
         </div>
@@ -63,7 +63,7 @@
             <input
               v-model="searchQuery"
               type="text"
-              placeholder="Search problems by name or tags..."
+              placeholder="Buscar problemas por nombres o por temas..."
               class="w-full pl-12 pr-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white"
             />
           </div>
@@ -73,10 +73,10 @@
         <div class="bg-white rounded-xl shadow-md overflow-hidden border border-gray-200">
           <!-- Table Header (Desktop) -->
           <div class="hidden md:grid grid-cols-12 gap-4 px-6 py-4 bg-gray-50 border-b border-gray-200 font-semibold text-gray-700 text-sm">
-            <div class="col-span-6">Title</div>
-            <div class="col-span-2">Difficulty</div>
-            <div class="col-span-3">Tags</div>
-            <div class="col-span-1">Acceptance</div>
+            <div class="col-span-6">Título</div>
+            <div class="col-span-2">Dificultad</div>
+            <div class="col-span-3">Temas</div>
+            <div class="col-span-1">Aceptación</div>
           </div>
 
           <!-- Problems List -->
@@ -124,16 +124,15 @@
               <!-- Acceptance Rate -->
               <div class="md:col-span-1 flex items-center text-sm text-gray-600">
                 <span class="hidden md:inline">{{ problem.acceptance }}%</span>
-                <span class="md:hidden text-xs">Acceptance: {{ problem.acceptance }}%</span>
+                <span class="md:hidden text-xs">Aceptación: {{ problem.acceptance }}%</span>
               </div>
             </div>
           </div>
 
           <!-- No Results -->
           <div v-else class="px-6 py-16 text-center">
-            <div class="text-4xl mb-4">🔍</div>
-            <h3 class="text-lg font-semibold text-gray-900 mb-2">No problems found</h3>
-            <p class="text-gray-600">Try adjusting your search terms</p>
+            <h3 class="text-lg font-semibold text-gray-900 mb-2">No se encontraron ejercicios</h3>
+            <p class="text-gray-600">Intenta cambiar tu búsqueda o buscar otro tema</p>
           </div>
         </div>
 
@@ -142,7 +141,7 @@
           <div class="bg-white rounded-xl p-6 border border-gray-200 shadow-sm">
             <div class="flex items-center justify-between">
               <div>
-                <p class="text-gray-600 text-sm">Total Submissions</p>
+                <p class="text-gray-600 text-sm">Total submisiones</p>
                 <p class="text-2xl font-bold text-gray-900 mt-1">{{ totalSubmissions }}</p>
               </div>
             </div>
@@ -151,8 +150,8 @@
           <div class="bg-white rounded-xl p-6 border border-gray-200 shadow-sm">
             <div class="flex items-center justify-between">
               <div>
-                <p class="text-gray-600 text-sm">Average Difficulty</p>
-                <p class="text-2xl font-bold text-gray-900 mt-1">Medium</p>
+                <p class="text-gray-600 text-sm">Promedio de dificultad</p>
+                <p class="text-2xl font-bold text-gray-900 mt-1">Medio</p>
               </div>
             </div>
           </div>
@@ -160,7 +159,7 @@
           <div class="bg-white rounded-xl p-6 border border-gray-200 shadow-sm">
             <div class="flex items-center justify-between">
               <div>
-                <p class="text-gray-600 text-sm">Most Used Topic</p>
+                <p class="text-gray-600 text-sm">Tema más frecuente</p>
                 <p class="text-2xl font-bold text-gray-900 mt-1">Arrays</p>
               </div>
             </div>

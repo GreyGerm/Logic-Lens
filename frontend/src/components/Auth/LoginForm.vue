@@ -10,34 +10,33 @@ const { formData, handleSubmit } = useLoginForm();
     <!-- Header -->
     <div class="text-center">
       <AppLogo :showText="false" class="inline-block" iconSizeClass="w-24 h-24" />
-      <h1 class="text-2xl md:text-3xl font-bold text-gray-900 mb-2">Welcome Back</h1>
-      <p class="text-gray-600">Sign in to your account to continue learning</p>
+      <h1 class="text-2xl md:text-3xl font-bold text-gray-900 mb-2">Bienvenido</h1>
+      <p class="text-gray-600">Inicia sesion con tu cuenta para continuar</p>
     </div>
 
     <!-- Form -->
     <form @submit.prevent="handleSubmit" class="space-y-5">
       <!-- Email Field -->
       <div>
-        <label for="email" class="block text-sm font-medium text-gray-700 mb-2">Email Address</label>
+        <label for="email" class="block text-sm font-medium text-gray-700 mb-2">Usuario o dirección de correo</label>
         <input
           id="email"
           v-model="formData.email"
           type="email"
           required
-          placeholder="you@example.com"
+          placeholder="tu_cuenta@email.com"
           class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200 text-gray-900 placeholder:text-gray-400"
         />
       </div>
 
       <!-- Password Field -->
       <div>
-        <label for="password" class="block text-sm font-medium text-gray-700 mb-2">Password</label>
+        <label for="password" class="block text-sm font-medium text-gray-700 mb-2">Contraseña</label>
         <input
           id="password"
           v-model="formData.password"
           type="password"
           required
-          placeholder="••••••••"
           class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200 text-gray-900 placeholder:text-gray-400"
         />
       </div>
@@ -50,23 +49,25 @@ const { formData, handleSubmit } = useLoginForm();
             type="checkbox"
             class="w-4 h-4 border border-gray-300 rounded cursor-pointer focus:ring-2 focus:ring-blue-500 accent-blue-600"
           />
-          <span class="text-sm text-gray-600">Remember me</span>
+          <span class="text-sm text-gray-600">Recordarme mas tarde</span>
         </label>
-        <a href="#" class="text-sm text-blue-600 hover:text-blue-700 font-medium transition-colors">Forgot password?</a>
+        <a href="#" class="text-sm text-blue-600 hover:text-blue-700 font-medium transition-colors">¿Olvidaste tu contraseña?</a>
       </div>
 
       <!-- Sign In Button -->
       <button
         type="submit"
-        class="w-full px-6 py-3 bg-linear-to-r from-blue-600 to-purple-600 text-white font-semibold rounded-lg hover:shadow-lg transition-all duration-300 transform hover:scale-105"
+        class="w-full px-6 py-3 bg-blue-600 text-white font-semibold rounded-lg hover:shadow-lg transition-all duration-300 transform hover:scale-105"
       >
-        Sign In
+        Iniciar Sesion
       </button>
 
       <!-- Divider -->
       <div class="my-4 flex items-center gap-4">
         <div class="grow border-t border-gray-200"></div>
-        <span class="text-sm text-gray-500">or</span>
+        <span class="text-sm text-gray-500"> 
+          o 
+        </span>
         <div class="grow border-t border-gray-200"></div>
       </div>
 
@@ -98,9 +99,9 @@ const { formData, handleSubmit } = useLoginForm();
 
     <!-- Sign Up Link -->
     <p class="text-center text-sm text-gray-600">
-      Don't have an account?
+      ¿No tienes cuenta?
       <button @click="$emit('switchToRegister')" class="text-blue-600 hover:text-blue-700 font-semibold transition-colors">
-        Create one
+        Crea una
       </button>
     </p>
   </div>

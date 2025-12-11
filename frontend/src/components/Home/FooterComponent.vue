@@ -24,12 +24,12 @@
 
           <!-- Community -->
           <div>
-            <h4 class="text-white font-semibold mb-4">Community</h4>
+            <h4 class="text-white font-semibold mb-4">Comunidad</h4>
             <ul class="space-y-2">
-              <li><a href="#" class="hover:text-blue-400 transition-colors">Forum</a></li>
+              <li><a href="#" class="hover:text-blue-400 transition-colors">Foro</a></li>
               <li><a href="#" class="hover:text-blue-400 transition-colors">Discord</a></li>
               <li><router-link to="/faq" class="hover:text-blue-400 transition-colors">FAQ</router-link></li>
-              <li><a href="#" class="hover:text-blue-400 transition-colors">Contact</a></li>
+              <li><a href="#" class="hover:text-blue-400 transition-colors">Contactos</a></li>
             </ul>
           </div>
 
