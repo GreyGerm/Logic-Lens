@@ -1,10 +1,25 @@
 <script setup>
-  import { ref } from 'vue'
+  import { ref, onMounted } from 'vue'
 
   import AppLogo from '@/components/Home/Header/AppLogo.vue'
   import Desktop_head from '@/components/Home/Header/Desktop_head.vue';
 
   const mobileMenu = ref(false)
+  
+  const user = ref(null)
+
+  onMounted(()=>{
+    const savedUser=localStorage.getItem('user_data')
+    if(savedUser){
+      user.value = JSON.parse(savedUser)
+    }
+  })
+
+  const logout = () => {
+    localStorage.removeItem('user_data')
+    localStorage.removeItem('user_token')
+    window.location.reload()
+  }
 </script>
 
 <template>
@@ -15,7 +30,7 @@
 
       <AppLogo/>
       <Desktop_head/>
-
+      <button @click="logout" class=" text-gray-700 hover:text-blue-600 transition-colors">Logout</button>
       <button
       @click="mobileMenu = !mobileMenu"
       class="md:hidden text-gray-700 hover:text-blue-600 transition-colors"

@@ -1,20 +1,21 @@
 import { ref, computed } from 'vue'
-import { useRouter } from 'vue-router'
+import { useRoute, useRouter } from 'vue-router'
+import Axios from 'axios';
 
-/**
- * Composable que gestiona el estado y la lógica para el formulario de Registro.
- */
+
+const api = Axios.create({
+    baseURL: import.meta.env.VITE_API_URL
+});
+
 export function useRegisterForm() {
-    const router = useRouter()
-    
+    const route = useRoute();
+    const router = useRouter();
     // Estado reactivo que contiene todos los campos necesarios para el registro
     const formData = ref({
         email: '',
+        username: '',
         password: '',
         confirmPassword: '',
-        firstName: '',
-        lastName: '',
-        birthday: '',
     })
 
     // Propiedad calculada: verifica si las contraseñas coinciden
@@ -23,26 +24,31 @@ export function useRegisterForm() {
     })
 
     // Manejador del envío del formulario de registro
-    const handleSubmit = () => {
-        // 1. Validación de contraseñas
-        if (!passwordsMatch.value) {
-            alert('Passwords do not match')
-            return
-        }
+    const handleSubmit = async () => {
+        //Validación de contraseñas
+        if (!passwordsMatch.value) return alert('Las contraseñas no coinciden');
+            
+        try{
+            const response = await api.post('/auth/register',{
+                username: formData.value.username,
+                email: formData.value.email,
+                password: formData.value.password
+            });
 
-        // 2. Creación del objeto de usuario para simular la persistencia
-        const userData = {
-            email: formData.value.email,
-            firstName: formData.value.firstName,
-            lastName: formData.value.lastName,
-            birthday: formData.value.birthday,
-            isAuthenticated: true,
-        }
+            const {token, user} = response.data;
+            localStorage.setItem('user_token',token);
+            localStorage.setItem('user_data', JSON.stringify(user));
 
-        // 3. Simulación de almacenamiento y navegación
-        localStorage.setItem('user', JSON.stringify(userData))
-        alert('Registration successful!')
-        router.push('/profile')
+            alert('¡Registro exitoso!')
+
+            const redirectPath = route.query.redirect || '/Profile';
+            router.push(redirectPath);
+
+            window.location.reload();
+            
+        } catch (error){
+            alert(error.response?.data?.message || 'Error en el registro');
+        }
     }
 
     return {

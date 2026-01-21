@@ -18,6 +18,14 @@ export default defineConfig([
       },
     },
   },
+  {
+    rules: {
+      'no-unused-vars': 'warn',
+      'no-console': 'warn',
+      'vue/multi-word-component-names': 'off',
+      'vue/no-unused-components': 'warn'
+    }
+  },
 
   js.configs.recommended,
   ...pluginVue.configs['flat/essential'],

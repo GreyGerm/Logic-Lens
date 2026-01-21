@@ -1,39 +1,39 @@
 import { ref } from 'vue'
 import { useRouter } from 'vue-router'
+import Axios from 'axios'
 
-/**
- * Composable que gestiona el estado y la lógica para el formulario de Login.
- */
-export function useLoginForm() {
+const api = Axios.create({
+    baseURL: import.meta.env.VITE_API_URL
+})
+
+export function useLoginForm(){
     const router = useRouter()
-    
-    // Estado reactivo con solo los campos necesarios para el login
     const formData = ref({
-        email: '',
+        username: '', //email o username
         password: '',
         rememberMe: false,
     })
 
-    // Manejador del envío del formulario de login
-    const handleSubmit = () => {
-        // 1. Simulación de verificación de credenciales (Aquí iría la llamada a la API)
-        // Por simplicidad, asumimos éxito.
+    const handleSubmit = async ()=>{
+        try{
+            const response = await api.post('/auth/login',{
+                username: formData.value.username,
+                password: formData.value.password
+            });
 
-        // 2. Creación del objeto de usuario
-        const userData = {
-            email: formData.value.email,
-            // Los campos de registro no se usan aquí
-            isAuthenticated: true, 
+            const {token, user} = response.data;
+
+            localStorage.setItem('user_token',token);
+            localStorage.setItem('user_data', JSON.stringify(user));
+
+            await router.push('/profile');
+            window.location.reload();
         }
-
-        // 3. Simulación de almacenamiento y navegación
-        localStorage.setItem('user', JSON.stringify(userData))
-        alert('Login successful!')
-        router.push('/profile')
+        catch (err){
+            console.error(err);
+            alert(err.response?.data?.message || 'Error al iniciar sesión');
+        }
     }
-
-    return {
-        formData,
-        handleSubmit,
-    }
+    return {formData, handleSubmit}
 }
+

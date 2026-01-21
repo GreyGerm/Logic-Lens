@@ -1,6 +1,17 @@
 <script setup>
 import { useLoginForm } from '@/utils/LoginForm';
 import AppLogo from '../Home/Header/AppLogo.vue';
+import { onMounted } from 'vue';
+import { useRouter } from 'vue-router';
+
+const router = useRouter();
+
+onMounted(()=>{
+  const token = localStorage.getItem('user_token');
+  if (token){
+    router.push('/');
+  }
+})
 
 const { formData, handleSubmit } = useLoginForm();
 </script>
@@ -18,13 +29,13 @@ const { formData, handleSubmit } = useLoginForm();
     <form @submit.prevent="handleSubmit" class="space-y-5">
       <!-- Email Field -->
       <div>
-        <label for="email" class="block text-sm font-medium text-gray-700 mb-2">Usuario o dirección de correo</label>
+        <label for="username" class="block text-sm font-medium text-gray-700 mb-2">Usuario o dirección de correo</label>
         <input
-          id="email"
-          v-model="formData.email"
-          type="email"
+          id="username"
+          v-model="formData.username"
+          type="text"
           required
-          placeholder="tu_cuenta@email.com"
+          placeholder="Usuario o correo"
           class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200 text-gray-900 placeholder:text-gray-400"
         />
       </div>
@@ -37,6 +48,7 @@ const { formData, handleSubmit } = useLoginForm();
           v-model="formData.password"
           type="password"
           required
+          placeholder="******"
           class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200 text-gray-900 placeholder:text-gray-400"
         />
       </div>
@@ -105,4 +117,5 @@ const { formData, handleSubmit } = useLoginForm();
       </button>
     </p>
   </div>
+  
 </template>

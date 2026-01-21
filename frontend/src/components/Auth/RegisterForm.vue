@@ -4,9 +4,11 @@ import AppLogo from '../Home/Header/AppLogo.vue';
 
 const { formData, passwordsMatch, handleSubmit } = useRegisterForm();
 </script>
+
+
 <template>
-  <div class="p-8 md:p-10 space-y-6">
-    <!-- Header -->
+  <div class="p-8 md:p-8 space-y-6">
+    <!-- Header del form -->
     <div class="text-center">
       <AppLogo :showText="false" class="inline-block" iconSizeClass="w-24 h-24" />
       <h1 class="text-2xl md:text-3xl font-bold text-gray-900 mb-2">Crea una cuenta</h1>
@@ -16,41 +18,19 @@ const { formData, passwordsMatch, handleSubmit } = useRegisterForm();
     <!-- Form -->
     <form @submit.prevent="handleSubmit" class="space-y-5">
       <!-- Name and Last Name Row -->
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div>
-          <label for="firstName" class="block text-sm font-medium text-gray-700 mb-2">Nombre</label>
-          <input
-            id="firstName"
-            v-model="formData.firstName"
-            type="text"
-            required
-            placeholder="John"
-            class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all duration-200 text-gray-900 placeholder:text-gray-400"
-          />
-        </div>
-        <div>
-          <label for="lastName" class="block text-sm font-medium text-gray-700 mb-2">Apellido</label>
-          <input
-            id="lastName"
-            v-model="formData.lastName"
-            type="text"
-            required
-            placeholder="Doe"
-            class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all duration-200 text-gray-900 placeholder:text-gray-400"
-          />
-        </div>
-      </div>
-
-      <!-- Birthday Field -->
       <div>
-        <label for="birthday" class="block text-sm font-medium text-gray-700 mb-2">Fecha de nacimiento</label>
+        
+        <label for="username" class="block text-sm font-medium text-gray-700 mb-2">Nombre de usuario</label>
         <input
-          id="birthday"
-          v-model="formData.birthday"
-          type="date"
+          id="username"
+          v-model="formData.username"
+          type="text"
           required
-          class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all duration-200 text-gray-900"
+          placeholder="Usuario"
+          :class="['w-full px-4 py-3 border border-gray-300 rounded-lg transition-all duration-200 focus:outline-none',
+          'focus:ring-2 focus:ring-purple-500 focus:border-transparent text-gray-900 placeholder:text-gray-400']"
         />
+        
       </div>
 
       <!-- Email Field -->
@@ -96,13 +76,13 @@ const { formData, passwordsMatch, handleSubmit } = useRegisterForm();
       <!-- Register Button -->
       <button
         type="submit"
-        class="w-full px-6 py-3 bg-linear-to-r from-purple-600 to-pink-600 text-white font-semibold rounded-lg hover:shadow-lg transition-all duration-300 transform hover:scale-105"
+        class="w-full px-6 py-3 bg-linear-to-r cursor-pointer from-purple-600 to-pink-600 text-white font-semibold rounded-lg hover:shadow-lg transition-all duration-300 transform hover:scale-105"
       >
         Crear cuenta
       </button>
 
       <!-- Divider -->
-      <div class="my-4 flex items-center gap-4">
+      <div class="my-2 flex items-center gap-4">
         <div class="grow border-t border-gray-200"></div>
         <span class="text-sm text-gray-500">
           o
@@ -139,10 +119,11 @@ const { formData, passwordsMatch, handleSubmit } = useRegisterForm();
     <!-- Sign In Link -->
     <p class="text-center text-sm text-gray-600">
       ¿Ya tienes una cuenta?
-      <button @click="$emit('switchToLogin')" class="text-purple-600 hover:text-purple-700 font-semibold transition-colors">
+      <button @click="$emit('switchToLogin')" class="text-purple-600 hover:text-purple-700 cursor-pointer font-semibold transition-colors">
         Inicia sesión
       </button>
     </p>
   </div>
+
 </template>
 

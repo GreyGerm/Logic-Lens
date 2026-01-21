@@ -1,33 +1,19 @@
 <template>
   <div class="min-h-screen flex items-center justify-center py-12 px-4 md:px-6 lg:px-8 auth-background">
-    <div class="w-full max-w-2xl">
+    <div class="w-full max-w-md">
       <!-- Main Container with unified buttons and form -->
-      <div class="space-y-0">
-        <!-- Login Button/Panel -->
-        <div
-          class="rounded-t-2xl border-2 border-b-0 border-gray-100 shadow-xl overflow-hidden transition-all duration-500 ease-out"
-          :class="isLogin ? 'bg-white' : 'bg-linear-to-r from-blue-600 to-purple-600 h-14'"
-        >
-          <button
-            v-if="!isLogin"
-            @click="toggleForm"
-            class="w-full h-14 px-8 flex items-center justify-between text-white font-semibold hover:opacity-90 transition-opacity"
-          >
-            <span>Inicia sesión</span>
-            <svg class="w-5 h-5 transform transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
-            </svg>
-          </button>
-
-          <!-- Login Form Content -->
-          <Login v-if="isLogin" @switchToRegister="toggleForm" />
-        </div>
-
-        <!-- Register Button/Panel -->
-        
-          <!-- Register Form Content -->
-          <Register v-if="!isLogin" @switchToLogin="toggleForm" />
-        
+      <div class="bg-white/95 backdrop-blur-sm shadow-2xl rounded-2xl border border-gray-100 overflow-hidden">
+        <transition name="fade" mode="out-in">
+          <!-- Login Button/Panel -->
+            <!-- Login Form Content -->
+            <Login v-if="isLogin" key="login" @switchToRegister="toggleForm" />
+          
+          <!-- Register Button/Panel -->
+          
+            <!-- Register Form Content -->
+            <Register v-else key="register" @switchToLogin="toggleForm" />
+          
+          </transition>
       </div>
 
       <!-- Additional Info -->
@@ -54,12 +40,19 @@ const toggleForm = () => {
 </script>
 
 <style scoped>
+  .fade-enter-active, .fade-leave-active{
+    transition:opacity 0.3s ease;
+  }
+  .fade-enter-from, .fade-leave-to {
+    opacity: 0;
+  }
   .auth-background{
-    background-image: url('@/assets/images/background-code.jpg'); 
+    background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.7)), url('@/assets/images/background-code.jpg');
   
     /* Asegura que la imagen cubra todo el fondo sin repetirse */
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
+    background-attachment: fixed;
   }
 </style>

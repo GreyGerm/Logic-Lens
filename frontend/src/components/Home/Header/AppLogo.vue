@@ -8,10 +8,18 @@
         viewBox="0 0 800 800" xml:space="preserve">
         
         <!--Corchetes del logo-->
-        <text transform="matrix(0.8278 0 0 1 58.9995 600.5479)" :fill="colors.bracket" class="st1 st2"> [ ] </text>
+        <path d="M250 150 H150 V650 H275 V580 H220 V220 H275 V150 Z"
+        :fill="colors.bracket"></path>
+
+        <path 
+          d="M550 150 H650 V650 H525 V580 H580 V220 H525 V150 Z" 
+          :fill="colors.bracket" 
+        />
 
         <!--Letra L-->
-        <text transform="matrix(1 0 0 1 288.5168 582.0608)" :fill="colors.letter" class="st4 st5">L</text>
+        <path d="M325 250 V550 H480 V490 H380 V250 H350 Z" 
+          :fill="colors.letter" 
+        />
       </svg>
     </div>
     
