@@ -1,12 +1,15 @@
 {
   "compilerOptions": {
     "baseUrl": ".",
-    "target": "es6",
-    "module": "commonjs",
+    "target": "esnext",
+    "module": "esnext",
+    "moduleResolution": "node",
     "paths": {
       "@/*": ["./src/*"]
     },
-    "checkJs": true
+    "types": ["vite/client"],
+    "checkJs": true,
+    "lib": ["ESNext","DOM", "DOM.Iterable"]
   },
   "exclude": ["node_modules", "dist"]
 }
