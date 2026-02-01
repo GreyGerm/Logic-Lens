@@ -7,7 +7,7 @@ import FooterView from '@/components/Home/FooterComponent.vue';
 <template>
 
   <!--Header siempre visible-->
-  <HeaderView/>
+  <HeaderView v-if="!$route.meta.hideNavigation && !$route.path.startsWith('/admin')"/>
 
   <!--Contenido principal-->
   <main class="grow w-full"> 
@@ -15,6 +15,6 @@ import FooterView from '@/components/Home/FooterComponent.vue';
   </main>
 
   <!--Footer Siempre Visible-->
-  <FooterView/>
+  <FooterView v-if="!$route.meta.hideNavigation"/>
   
 </template>

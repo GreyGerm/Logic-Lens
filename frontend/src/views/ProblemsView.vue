@@ -83,14 +83,18 @@
           <div v-if="filteredProblems.length > 0" class="divide-y divide-gray-200">
             <div
               v-for="(problem, index) in filteredProblems"
-              :key="index"
-              class="grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-0 px-4 md:px-6 py-6 hover:bg-blue-50 transition-colors duration-200 cursor-pointer"
+              :key="problem.id || index"
+              @click="$router.push(`/problem/${problem.id}`)" 
+              class="grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-0 px-4 md:px-6 py-6 hover:bg-blue-50 transition-colors duration-200 cursor-pointer group"
             >
-              <!-- Number and Title -->
               <div class="md:col-span-6 flex gap-4">
-                <span class="text-gray-400 font-semibold hidden md:inline">{{ String(index + 1).padStart(3, '0') }}</span>
+                <span class="text-gray-400 font-semibold hidden md:inline">
+                  {{ String(index + 1).padStart(3, '0') }}
+                </span>
                 <div>
-                  <h3 class="font-semibold text-gray-900 hover:text-blue-600 transition-colors">{{ problem.title }}</h3>
+                  <h3 class="font-semibold text-gray-900 group-hover:text-blue-600 transition-colors">
+                    {{ problem.title }}
+                  </h3>
                   <p class="text-sm text-gray-600 mt-1 md:hidden">{{ problem.category }}</p>
                 </div>
               </div>

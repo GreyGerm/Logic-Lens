@@ -2,7 +2,7 @@
   <router-link to="/" class="flex items-center gap-2 group">
     
     <!--Contenedor para  -->
-    <div :class="iconSizeClass" class="w-10 h-10 rounded-lg flex items-center justify-center text-white font-bold text-lg">
+    <div :class="props.iconSizeClass" class="w-10 h-10 rounded-lg flex items-center justify-center text-white font-bold text-lg">
       
       <svg version="1.1" id="Capa_1" xmlns="http://www.w3.org/2000/svg" x="0px" y="0px"
         viewBox="0 0 800 800" xml:space="preserve">
@@ -25,7 +25,7 @@
     
     <!--Texto del logo-->
     <span 
-      v-if="showText" 
+      v-if="props.showText" 
       class="text-xl font-bold hidden sm:inline "
       :class="[colors.textClass]"
     >
@@ -39,39 +39,36 @@ import { computed } from 'vue'; //Computed crea propiedades reactivas basadas en
 
 //variable para definir las propiedades del componente 
 const props = defineProps({ //defineProps es una funcion nativa de vue, declara propiedades a usar en props
-
-  /**@type {String} define el esquema de color a usar*/
   scheme: {
     type: String,
     default: 'bicolor-dark',
-    validator: (value) => ['monochrome-dark', 'bicolor-dark', 'monochrome-light', 'bicolor-light'].includes(value)
+    validator: (value) => ['monochrome-dark', 'bicolor-dark', 'monochrome-light', 'bicolor-light']
+    .includes(String(value))
   },
-  /**@type {Boolean}  para mostrar o quitar texto*/
   showText: {
     type: Boolean,
     default: true,
   },
-  /** @type {String} el tamaño del logotipo */
   iconSizeClass: { 
     type: String,
-    default: 'w-10 h-10', // Tamaño por defecto (ej. 40px x 40px)
+    default: 'w-10 h-10', 
   }
 });
 
 const colorMap = {
   //Fondos claros (Dark text)
   'monochrome-dark': {bracket: '#000000', letter: '#000000', textClass: 'text-gray-900'},
-  'bicolor-dark': {bracket: '#2868DB', letter: 'text-gray-900', textClass: 'text-gray-900'},
+  'bicolor-dark': {bracket: '#2868DB', letter: '#111827', textClass: 'text-gray-900'},
 
   //Fondos oscuros (Light text)
   'monochrome-light': {bracket: '#FFFFFF', letter: '#FFFFFF', textClass: 'text-white'},
-  'bicolor-light': {bracket: '#60A5FA', letter: 'text-white', textClass: 'text-white'},
+  'bicolor-light': {bracket: '#60A5FA', letter: '#FFFFFF', textClass: 'text-white'},
 };
 
 // Propiedad computada que devuelve el objeto de colores a usar en el template
 const colors = computed(()=>{
   //obtiene el objeto de colores mediante la llave de scheme
-  return colorMap[props.scheme];
+  return colorMap[props.scheme] || colorMap['bicolor-dark'];
 });
 </script>
 

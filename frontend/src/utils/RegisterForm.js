@@ -1,5 +1,5 @@
 import { ref, computed } from 'vue'
-import { useRoute, useRouter } from 'vue-router'
+import { useRouter } from 'vue-router'
 import Axios from 'axios';
 
 const apiurl = (import.meta.env.VITE_API_URL) || 'http://localhost:3000';
@@ -9,7 +9,6 @@ const api = Axios.create({
 });
 
 export function useRegisterForm() {
-    const route = useRoute();
     const router = useRouter();
 
     // Estado reactivo que contiene todos los campos necesarios para el registro
@@ -30,29 +29,28 @@ export function useRegisterForm() {
         //Validación de contraseñas
         if (!passwordsMatch.value) return alert('Las contraseñas no coinciden');
             
-        try{
-            const response = await api.post('/auth/register',{
+        try {
+            const response = await api.post('/auth/register', {
                 username: formData.value.username,
                 email: formData.value.email,
                 password: formData.value.password
             });
 
-            const {token, user} = response.data;
-            localStorage.setItem('user_token',token);
-            localStorage.setItem('user_data', JSON.stringify(user));
+            // Validamos que la respuesta traiga los datos
+            if (response.data && response.data.token) {
+                const { token, user } = response.data;
 
-            alert('¡Registro exitoso!')
+                localStorage.setItem('user_token', token);
+                localStorage.setItem('user_data', JSON.stringify(user));
 
-            const rawredirect = route.query.redirect;
-            let redirectPath = '/profile';
-
-            if(rawredirect){
-                redirectPath = Array.isArray(rawredirect) ? rawredirect[0] : rawredirect;
+                alert('¡Registro exitoso!');
+                
+                router.push(`/profile/${user.username}`);
             }
-            await router.push(redirectPath  || '/');
-            
-        } catch (error){
-            alert(error.response?.data?.message || 'Error en el registro');
+        } catch (error) {
+            // Esto te dirá exactamente qué dijo el servidor
+            console.error("Detalle del error:", error.response?.data);
+            alert(error.response?.data?.message || 'Error en el servidor');
         }
     }
 

@@ -1,62 +1,72 @@
-const pool = require('../config/bd');
+//Se obtiene el pool, la encriptacion y el jsonwebtoken
+const {pool} = require('../config/bd');
 const bcrypt = require('bcrypt');
 const jwt = require('jsonwebtoken');
 
-const loginUser = async (req,res) => {
-    //puede obtenerse el usuario mediante el email o el nombre
-    const {username, password} = req.body;
+//Funcion asincrona para registrar el usuario
+const loginUser = async (req, res) => {
+    /*Obtiene los datos del body del component de vue
+    username puede ser tanto usuario como correo*/
+    const { username, password } = req.body;
 
-    if(!username || !password){
-        return res.status(400).json({message: 'Todos los campos son obligatorios'});
+    //Si no hay usuarios o contraseña colocados
+    if (!username || !password) {
+        return res.status(400).json({ message: 'Todos los campos son obligatorios' });
     }
 
-    try{
-        //query para obtener el usuario mediante el nombre de usuario o email
+    try {
+        
         const query = `
-        SELECT id_usuario, nombre_usuario, email, password_hash
-        FROM "Usuarios"
-        WHERE LOWER(nombre_usuario) = LOWER($1) OR LOWER(email) = LOWER($1)` ;
-        
+            SELECT id, nombre_usuario, correo, password_hash, rol 
+            FROM "usuarios" 
+            WHERE LOWER(nombre_usuario) = LOWER($1) OR LOWER(correo) = LOWER($1)`;
+
         const userRes = await pool.query(query, [username]);
-        
-        // si no existe ningun usuario con esos datos
-        if(userRes.rows.length === 0){
-            return res.status(400).json({message: 'Usuario o contraseña incorrectos'});
-        }
 
-        //obtenemos el usuario del resultado
-        const user = userRes.rows[0];
-console.log('Password plano que llega:', password);
-console.log('Largo del hash en la DB:', user.password_hash.length);
-console.log('Hash completo de la DB:', user.password_hash);
-        //comparar la contraseña enviada con la de la base de datos
-        const samePassword = await bcrypt.compare(password, user.password_hash);
-
-        if(!samePassword){
+        //Si no hay ningun usuario registrado con ese nombre
+        if (userRes.rows.length === 0) {
             return res.status(400).json({ message: 'Usuario o contraseña incorrectos' });
         }
 
-        //se va a generar el token de la sesion del usuario
-        const token = jwt.sign(
-            {id: user.id_usuario},
-            process.env.JWT_SECRET,
-            {expiresIn: '24h'}
-        )
 
+        const user = userRes.rows[0];
+       
+
+        //Verifica si tienen la misma contraseña
+        const samePassword = await bcrypt.compare(password, user.password_hash);
+        
+        if (!samePassword) {
+            return res.status(400).json({ message: 'Usuario o contraseña incorrectos' });
+        }
+
+        // Genera el token con el rol, permite que el middleware 'adminVerification' lea el rol sin ir a la DB
+        const token = jwt.sign(
+            { 
+                id: user.id, 
+                rol: user.rol 
+            }, 
+            process.env.JWT_SECRET,
+            { expiresIn: '24h' }
+        );
+
+        // Envia el token para que el AuthStore de Vue sepa si mostrar el botón de Admin
         return res.status(200).json({
-            message: 'Inicio de sesion exitoso',
+            message: 'Inicio de sesión exitoso',
             token,
             user: {
-                id: user.id_usuario,
+                id: user.id,
                 username: user.nombre_usuario,
-                email: user.email
+                email: user.correo,
+                rol: user.rol 
             }
-        })
-    }catch (err){
+        });
+    } catch (err) {
+        //si hay algun error
         return res.status(500).json({
-            message: `Error interno en el servidor`
-        })
+            message: 'Error interno en el servidor: ' + err.message
+        });
     }
 }
 
+//exportamos la funcion
 module.exports = loginUser;

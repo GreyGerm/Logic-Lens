@@ -1,9 +1,9 @@
 <template>
     <!--Vista de escritorio del Header-->
-    <div class="hidden md:flex items-center gap-8">
+    <div class="hidden lg:flex items-center gap-8">
         
         <RouterLink to="/problems-set" class="text-gray-800 hover:text-blue-600 transition:transition-colors duration-300">
-            Problemas
+            Practicas
         </RouterLink>
         <RouterLink to="/theory" class="text-gray-800 hover:text-blue-600 transition:transition-colors duration-300">
             Teoría
@@ -12,8 +12,27 @@
         active-class="text-blue-600"> 
             FAQ 
         </RouterLink>
-        <RouterLink to="/auth" class="px-6 py-2 text-gray-800 font-semibold rounded-lg hover:shadow-lg transition-all duration-300 transform hover:scale-105">
+        <RouterLink 
+            v-if="user && (user.rol === 'admin' || user.rol === 'moderator')" 
+            to="/admin" 
+            class="text-gray-800 hover:text-blue-600 font-medium transition-colors duration-300" 
+        
+        >
+            Panel de administrador
+        </RouterLink>
+        <div v-if="user" class="flex items-center space-x-4 ml-4">
+          <span class="text-sm font-medium text-gray-600">Hola, {{ user.username }}</span>
+          <button @click="$emit('logout')" class="text-slate-700 border-2 border-rose-700/70 rounded-4xl px-2 py-1 hover:bg-red-700/80 hover:text-gray-50 transition-colors cursor-pointer text-sm font-bold">
+            Cerrar sesion
+          </button>
+        </div>
+        <RouterLink v-else to="/auth" class="px-6 py-2 text-gray-800 font-semibold rounded-lg hover:shadow-lg transition-all duration-300 transform hover:scale-105">
             Iniciar Sesion
         </RouterLink>
     </div>
 </template>
+
+<script setup>
+defineProps(['user']);
+defineEmits(['logout'])
+</script>

@@ -38,7 +38,7 @@
             <h4 class="text-white font-semibold mb-4">Legal</h4>
             <ul class="space-y-2">
               <li><a href="#" class="hover:text-blue-400 transition-colors">Privacidad</a></li>
-              <li><a href="#" class="hover:text-blue-400 transition-colors">Terminos y condiciones</a></li>
+              <li><router-link to="/termsAndConditions" class="hover:text-blue-400 transition-colors">Terminos y condiciones</router-link></li>
               <li><a href="#" class="hover:text-blue-400 transition-colors">Sobre nosotros</a></li>
               
             </ul>

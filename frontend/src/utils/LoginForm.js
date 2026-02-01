@@ -1,39 +1,44 @@
 import { ref } from 'vue'
-import { useRouter } from 'vue-router'
 import Axios from 'axios'
+import { useAuthStore } from '@/storage/auth'
 
 const api = Axios.create({
     baseURL: import.meta.env.VITE_API_URL
 })
 
 export function useLoginForm(){
-    const router = useRouter()
+    const authStore = useAuthStore(); 
     const formData = ref({
         username: '', //email o username
         password: '',
         rememberMe: false,
     })
 
-    const handleSubmit = async ()=>{
-        try{
-            const response = await api.post('/auth/login',{
+    const isLoading = ref(false)
+    const authError = ref(null)
+
+    const handleSubmit = async () => {
+        authError.value = null // Limpiar errores previos
+        isLoading.value = true
+        try {
+            const response = await api.post('/auth/login', {
                 username: formData.value.username,
                 password: formData.value.password
             });
 
-            const {token, user} = response.data;
+            const { token, user } = response.data;
+            authStore.login(user,token, formData.value.rememberMe);
 
-            localStorage.setItem('user_token',token);
-            localStorage.setItem('user_data', JSON.stringify(user));
-
-            await router.push('/profile');
-            window.location.reload();
+            // En lugar de '/profile', vamos a '/profile/nombre_del_usuario'
+            window.location.href= `/profile/${user.username}`;
+            
         }
-        catch (err){
-            console.error(err);
-            alert(err.response?.data?.message || 'Error al iniciar sesión');
+        catch (err) {
+            authError.value = err.response?.data?.message || 'Credenciales incorrectas. Intenta de nuevo.';
+        } finally {
+            isLoading.value = false
         }
     }
-    return {formData, handleSubmit}
+    return {formData, handleSubmit, authError, isLoading}
 }
 
