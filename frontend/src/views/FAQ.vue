@@ -107,7 +107,7 @@ const scrollToCategory = (id) => {
         </div>
 
         <div class="relative mb-20 group">
-          <div class="absolute -inset-1 bg-gradient-to-r from-blue-600 to-indigo-600 rounded-2xl blur opacity-10 group-focus-within:opacity-25 transition duration-1000"></div>
+          <div class="absolute -inset-1 bg-linear-to-r from-blue-600 to-indigo-600 rounded-2xl blur opacity-10 group-focus-within:opacity-25 transition duration-1000"></div>
           <div class="relative">
             <input 
               type="text" 

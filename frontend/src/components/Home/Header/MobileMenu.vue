@@ -10,7 +10,7 @@
     <div v-if="isOpen" class="lg:hidden absolute top-full left-0 w-full bg-white border-b border-gray-200 shadow-2xl max-h-[85vh] overflow-y-auto -z-50">
       <div class="px-4 py-6 space-y-6">
         <router-link to="/theory" class="block text-gray-700 font-medium" @click="$emit('close')">Teoría</router-link>
-        <router-link to="/problem-set" class="block text-gray-700 font-medium" @click="$emit('close')">Ejercicios</router-link>
+        <router-link to="/problems-set" class="block text-gray-700 font-medium" @click="$emit('close')">Ejercicios</router-link>
         <router-link to="faq" class="block text-gray-700 font-medium" @click="$emit('close')">Preguntas Frecuentes</router-link>
         <router-link v-if="user.rol === 'admin' || user.rol === 'moderator'" to="/admin" @click="$emit('close')"
         class="block text-blue-600 font-medium uppercase">
@@ -18,11 +18,23 @@
         </router-link>
         
         <div class="pt-4 border-t border-gray-100">
-          <div v-if="user">
-             <p class="text-sm text-gray-500 mb-2 font-medium italic">Usuario: {{ user.username }}</p>
-             <button @click="$emit('logout'); $emit('close')" class="w-full text-left py-2 text-red-600 font-bold uppercase text-xs tracking-widest">
-               Cerrar Sesión
-             </button>
+          <div v-if="user" class="space-y-2">
+            <p class="text-xs text-gray-400 uppercase tracking-widest font-bold mb-3">Cuenta</p>
+            
+            <router-link 
+              :to="`/profile/${user.username}`" 
+              class="block w-full py-3 px-4 bg-gray-50 rounded-xl text-gray-700 font-medium border border-gray-100"
+              @click="$emit('close')"
+            >
+              Ver mi perfil
+            </router-link>
+
+            <button 
+              @click="$emit('logout'); $emit('close')" 
+              class="w-full text-center py-3 text-rose-600 font-bold text-sm uppercase"
+            >
+              Cerrar Sesión
+            </button>
           </div>
           <router-link v-else to="/auth" @click="$emit('close')">
             <button class="w-full px-4 py-3 bg-blue-600 text-white font-bold rounded-xl shadow-lg">Iniciar Sesión</button>

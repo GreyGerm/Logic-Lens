@@ -16,6 +16,7 @@
     "@guolao/vue-monaco-editor": "^1.6.0",
     "@tailwindcss/vite": "^4.1.17",
     "axios": "^1.13.2",
+    "markdown-it": "^14.1.0",
     "pinia": "^3.0.3",
     "tailwindcss": "^4.1.17",
     "vue": "^3.5.22",

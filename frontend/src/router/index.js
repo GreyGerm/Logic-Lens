@@ -5,6 +5,7 @@ import { createRouter, createWebHistory } from 'vue-router'
 import Home from '@/views/HomeView.vue'
 import Auth from '@/views/AuthView.vue'
 import NotFound from '@/views/NotFound.vue'
+import { loadingState } from '@/utils/loadingState'
 //#endregion
 
 
@@ -44,15 +45,26 @@ const routes = [
     name: 'FAQ',
     component: ()=> import('../views/FAQ.vue')
   },
+
+  //ruta de foro
+  {
+  path: '/forum',
+  name: 'Forum',
+  component: () => import('../views/ForumView.vue')
+  },
+
+  //rutas de admin protegidas
   {
     path: '/admin',
     name: 'AdminDashboard',
-    component: ()=>import('../views/AdminDashboard.vue')
+    component: ()=>import('../views/AdminDashboard.vue'),
+    meta: { requiresAdmin: true }
   },
   {
     path: '/admin/Management',
     name: 'AdminManagement',
-    component: ()=>import('../views/AdminCreateProblem.vue')
+    component: ()=>import('../views/AdminCreateProblem.vue'),
+    meta: { requiresAdmin: true }
   },
 
   //ruta de terminos y condiciones
@@ -61,6 +73,11 @@ const routes = [
     name: 'termsAndConditions',
     component: ()=>import('../views/legalPage.vue')
   },
+  {
+    path: '/about',
+    name: 'AboutUs',
+    component: ()=>import('../views/AboutView.vue')
+  },
 
   //ruta de autenticacion
   {
@@ -68,6 +85,8 @@ const routes = [
     name: 'Authorization',
     component: Auth //carga síncrona
   },
+
+  //ruta de perfil de usuario
   {
     path: '/profile/:username',
     name: 'Profile',
@@ -86,11 +105,37 @@ const routes = [
 const router = createRouter({
   //define un modo historial, createWebHistory utiliza una API history para guardar las urls mas limpias
   history: createWebHistory(import.meta.env.BASE_URL),
-  routes,           //arreglo
+  routes,
   //define un scroll en las paginas, el cual siempre inicia en la parte superior
   scrollBehavior(){
     return {top:0}
   }
+})
+
+/**
+ * Guardián de navegación:
+ * Gestiona el estado de carga global y protege rutas administrativas según el rol del usuario.
+ */
+router.beforeEach((to, from, next) => {
+  loadingState.isLoading = true
+  // Lógica de protección de Admin
+  if (to.matched.some(record => record.meta.requiresAdmin)) {
+    // Obtenemos el usuario de localStorage o de tu store (Pinia/Vuex)
+    const user = JSON.parse(localStorage.getItem('user')) 
+
+    if (user && (user.rol === 'admin' || user.rol === 'moderator')) {
+      next()
+    } else {
+      // Si no es admin, redirigir al Home o a una página de acceso denegado
+      next({ name: 'Home' })
+    }
+  } else {
+    next()
+  }
+})
+
+router.afterEach(() => {
+    loadingState.isLoading = false
 })
 
 
