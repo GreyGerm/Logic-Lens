@@ -1,3 +1,37 @@
+<script setup>
+import { onMounted, computed, watch } from 'vue';
+import { useRoute } from 'vue-router';
+import { useAuthStore } from '@/storage/auth';
+import { useProfile } from '@/utils/userProfile';
+import { useUpdateProfile } from '@/utils/useUpdateProfile';
+
+const route = useRoute()
+const authStore = useAuthStore()
+const {user, submissions, isLoading, fetchProfileData} = useProfile();
+
+const {
+  isSettingsOpen, isSaving, editData, fileInput, previewUrl, 
+  syncData, handleUpdate 
+} = useUpdateProfile(user, fetchProfileData, route.params.username)
+
+const isOwner = computed(()=>{
+  const sessionUser = authStore.user?.username || authStore.user?.nombre_usuario
+  return String(sessionUser).toLowerCase() === String(route.params.username).toLowerCase();
+})
+
+watch(isSettingsOpen, (open) =>{if (open) syncData()})
+
+const triggerFileInput = () => fileInput.value?.click();
+const handleFileChange =(e) => {
+  const file = e.target.files[0];
+  if(file){
+    previewUrl.value = URL.createObjectURL(file)
+  }
+}
+
+onMounted(()=> fetchProfileData(route.params.username));
+</script> 
+
 <template>
   <div class="min-h-screen bg-slate-50 text-slate-600 font-sans">
     
@@ -35,6 +69,10 @@
               <p class="mt-4 text-slate-500 text-center text-sm italic">
                 "{{ user.bio || 'Sin biografía disponible.' }}"
               </p>
+                            
+              <span class="mt-1 px-2 py-0.5 bg-indigo-100 text-indigo-700 text-[10px] font-bold rounded uppercase">
+                {{ user.lenguaje_preferido || 'Sin lenguaje' }}
+              </span>
               <div class="flex justify-center gap-4 mt-4">
                 <a v-if="user.github_url" 
                   :href="user.github_url" target="_blank" class="text-slate-400 hover:text-indigo-600">
@@ -46,9 +84,9 @@
                   <i class="fab fa-twitter text-xl"></i>
                 </a>
 
-                <a v-if="user.sitio_web" 
-                  :href="user.sitio_web" target="_blank" class="text-slate-400 hover:text-emerald-500">
-                  </a>
+                <a v-if="user.sitio_web" :href="user.sitio_web" target="_blank" class="text-slate-400 hover:text-emerald-500">
+                  <i class="fas fa-link text-xl"></i>
+                </a>
               </div>
 
               <div class="grid grid-cols-2 gap-3 w-full mt-8 pt-6 border-t-2 border-slate-50">
@@ -99,151 +137,104 @@
       </div>
     </main>
 
-    <div v-if="isSettingsOpen" class="fixed inset-0 z-100 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
-      <div class="bg-white rounded-2xl w-full max-w-lg p-6 border-2 border-slate-200 shadow-2xl overflow-y-auto max-h-[90vh]">
+    <div v-if="isSettingsOpen" class="fixed inset-0 z-100 flex items-center justify-center p-4 bg-slate-900/80 backdrop-blur-md">
+      <div class="bg-white rounded-3xl w-full max-w-4xl shadow-2xl flex flex-col md:flex-row overflow-hidden p-6 border-2 border-slate-200 max-h-[90vh]">
         
-        <input type="file" ref="fileInput" class="hidden" accept="image/*" @change="handleFileChange">
-        
-        <div class="flex flex-col items-center mb-6">
-          <div 
-            class="relative group cursor-pointer active:scale-95 transition-transform" 
-            @click="triggerFileInput"
-          >
-            <img :src="previewUrl || editData.avatar_url || '/default-avatar.png'" 
-                class="w-24 h-24 rounded-2xl object-cover border-4 border-slate-100 group-hover:opacity-75 transition-all">
-            <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
-              <svg class="w-8 h-8 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" stroke-width="2"/>
-              </svg>
-            </div>
-          </div>
-          <p class="text-[10px] font-bold text-indigo-500 mt-2 uppercase tracking-wider">Cambiar Foto</p>
+        <div class="w-full md:w-64 bg-slate-50 p-6 border-r border-slate-200">
+          <h3 class="text-xl font-black text-slate-800 mb-6">Ajustes</h3>
+          <nav class="space-y-2">
+            <button class="w-full text-left px-4 py-2 rounded-xl bg-indigo-600 text-white font-bold shadow-md shadow-indigo-200">
+              General
+            </button>
+            <p class="text-[10px] uppercase font-black text-slate-400 mt-8 px-4">Cuenta</p>
+            <button class="w-full text-left px-4 py-2 rounded-xl text-slate-500 hover:bg-slate-200 font-bold transition-all" @click="isSettingsOpen = false">
+              Salir
+            </button>
+          </nav>
         </div>
 
-        <form @submit.prevent="handleUpdate" class="space-y-4">
-          <div>
-            <label class="text-[10px] font-bold text-slate-400 uppercase">Biografía</label>
-            <textarea v-model="editData.bio" class="w-full p-2.5 bg-slate-50 border-2 border-slate-200 rounded-xl text-sm h-20 focus:border-indigo-500 focus:ring-0 transition-colors outline-none"></textarea>
-          </div>
-          
-          <div class="grid grid-cols-2 gap-4">
-            <input v-model="editData.github_url" placeholder="GitHub URL" class="p-2.5 bg-slate-50 border-2 border-slate-200 rounded-xl text-xs focus:border-indigo-500 outline-none transition-colors">
-            <input v-model="editData.twitter_url" placeholder="Twitter URL" class="p-2.5 bg-slate-50 border-2 border-slate-200 rounded-xl text-xs focus:border-indigo-500 outline-none transition-colors">
-          </div>
-          
-          <div class="grid grid-cols-2 gap-4">
-            <input v-model="editData.sitio_web" placeholder="Sitio Web" class="p-2.5 bg-slate-50 border-2 border-slate-200 rounded-xl text-xs focus:border-indigo-500 outline-none transition-colors">
-            <input v-model="editData.pais" placeholder="País" class="p-2.5 bg-slate-50 border-2 border-slate-200 rounded-xl text-xs focus:border-indigo-500 outline-none transition-colors">
-          </div>
-
-          <div class="flex gap-3 pt-4">
-            <button 
-              type="button" 
-              @click="isSettingsOpen = false" 
-              class="flex-1 py-3 text-sm font-bold text-slate-500 bg-slate-100 rounded-xl hover:bg-slate-200 active:scale-95 transition-all cursor-pointer"
-            >
-              Cancelar
+        <div class="flex-1 overflow-y-auto p-8">
+          <div class="flex justify-between items-start mb-8">
+            <div>
+              <h2 class="text-2xl font-black text-slate-800">Perfil Público</h2>
+              <p class="text-slate-500 text-sm">Configura cómo te ven otros programadores.</p>
+            </div>
+            <button @click="isSettingsOpen = false" class="p-2 hover:bg-slate-100 rounded-full text-slate-400 transition-all cursor-pointer">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M6 18L18 6M6 6l12 12" stroke-width="2" stroke-linecap="round"/></svg>
             </button>
-            <button 
-              type="submit" 
-              class="flex-1 py-3 text-sm font-bold bg-indigo-600 text-white rounded-xl hover:bg-indigo-700 active:scale-95 active:shadow-inner transition-all shadow-md shadow-indigo-200 cursor-pointer"
-            >
-              Guardar Cambios
+          </div>
+        
+
+        <form @submit.prevent="handleUpdate" class="space-y-8">
+          <section class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="flex flex-col items-center">
+              <div class="relative group cursor-pointer" @click="triggerFileInput">
+                <img :src="previewUrl || editData.avatar_url || '/default-avatar.png'" 
+                      class="w-24 h-24 rounded-3xl object-cover ring-4 ring-slate-100 group-hover:brightness-75 transition-all">
+                <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                  <i class="fas fa-camera text-white text-xl"></i>
+                </div>
+              </div>
+              <input type="file" ref="fileInput" class="hidden" @change="handleFileChange">
+            </div>
+            <div class="md:col-span-2 space-y-4">
+              <div>
+                <label class="block text-xs font-black text-slate-400 uppercase mb-1">Sobre ti</label>
+                <textarea v-model="editData.bio" rows="3" class="w-full p-4 bg-slate-50 border-2 border-slate-100 rounded-2xl focus:border-indigo-500 outline-none transition-all text-sm"></textarea>
+              </div>
+            </div>
+          </section>
+
+          <hr class="border-slate-100">
+
+          <section>
+            <h4 class="font-bold text-slate-800 mb-4 flex items-center gap-2">
+              <i class="fas fa-code text-indigo-500"></i> Entorno de desarrollo
+            </h4>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="p-4 bg-indigo-50/50 rounded-2xl border-2 border-indigo-100/50">
+                <label class="block text-[10px] font-black text-indigo-400 uppercase mb-2">Lenguaje Principal</label>
+                <select v-model="editData.lenguaje_preferido" class="w-full bg-white border border-indigo-200 rounded-xl p-2 text-sm font-bold text-indigo-700 outline-none">
+                  <option value="javascript">JavaScript</option>
+                  <option value="python">Python</option>
+                  <option value="java">Java</option>
+                  <option value="cpp">C++</option>
+                </select>
+              </div>
+              <div class="p-4 bg-slate-50 rounded-2xl border-2 border-slate-100 flex items-center justify-between">
+                <div>
+                  <label class="block text-[10px] font-black text-slate-400 uppercase">Perfil Privado</label>
+                  <p class="text-[10px] text-slate-500">Ocultar actividad pública</p>
+                </div>
+                <input type="checkbox" v-model="editData.es_privado" class="w-6 h-6 accent-indigo-600">
+              </div>
+            </div>
+          </section>
+
+          <section class="space-y-4">
+              <h4 class="font-bold text-slate-800 mb-4 flex items-center gap-2">
+              <i class="fas fa-share-nodes text-indigo-500"></i> Conexiones
+            </h4>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="relative">
+                <i class="fab fa-github absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"></i>
+                <input v-model="editData.github_url" placeholder="GitHub Username" class="w-full pl-12 pr-4 py-3 bg-slate-50 border-2 border-slate-100 rounded-2xl text-sm outline-none focus:border-indigo-500">
+              </div>
+              <div class="relative">
+                <i class="fas fa-link absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"></i>
+                <input v-model="editData.sitio_web" placeholder="Portafolio URL" class="w-full pl-12 pr-4 py-3 bg-slate-50 border-2 border-slate-100 rounded-2xl text-sm outline-none focus:border-indigo-500">
+              </div>
+            </div>
+          </section>
+
+          <div class="pt-6 flex gap-4">
+            <button type="submit" :disabled="isSaving" class="flex-1 py-4 bg-indigo-600 text-white rounded-2xl font-black shadow-lg shadow-indigo-200 hover:bg-indigo-700 transition-all active:scale-95 disabled:opacity-50">
+              {{ isSaving ? 'Guardando...' : 'Actualizar Todo' }}
             </button>
           </div>
         </form>
       </div>
     </div>
   </div>
+  </div>
 </template>
-
-<script setup>
-import { ref, watch, onMounted, computed } from 'vue'
-import { useRoute } from 'vue-router'
-import { useAuthStore } from '@/storage/auth'
-import { useProfile } from '@/utils/userProfile'
-
-const route = useRoute()
-const authStore = useAuthStore()
-const { user, submissions, isLoading, isSettingsOpen, fetchProfileData } = useProfile()
-
-const fileInput = ref(null)
-const selectedFile = ref(null)
-const previewUrl = ref(null)
-
-const editData = ref({
-  bio: '',
-  github_url: '',
-  twitter_url: '',
-  sitio_web: '',
-  pais: '',
-  avatar_url: ''
-})
-
-// Corregimos isOwner comparando contra el store
-const isOwner = computed(() => {
-  const sessionUser = authStore.user?.username || authStore.user?.nombre_usuario || ''
-  return String(sessionUser).toLowerCase() === String(route.params.username).toLowerCase()
-})
-const triggerFileInput = () => {
-  if (fileInput.value) fileInput.value.click()
-}
-
-watch(isSettingsOpen, (open) => {
-  if (open && user.value) {
-    editData.value = {
-      bio: user.value.bio || '',
-      github_url: user.value.github_url || '',
-      twitter_url: user.value.twitter_url || '',
-      sitio_web: user.value.sitio_web || '',
-      pais: user.value.pais || '',
-      avatar_url: user.value.avatarUrl || ''
-    }
-    previewUrl.value = null
-    selectedFile.value = null
-  }
-})
-
-const handleFileChange = (event) => {
-  const file = event.target.files[0]
-  if (file) {
-    selectedFile.value = file
-    previewUrl.value = URL.createObjectURL(file)
-  }
-}
-
-const handleUpdate = async () => {
-  const token = localStorage.getItem('user_token') || sessionStorage.getItem('user_token')
-  const formData = new FormData()
-  
-  formData.append('bio', editData.value.bio || '')
-  formData.append('github_url', editData.value.github_url || '')
-  formData.append('twitter_url', editData.value.twitter_url || '')
-  formData.append('sitio_web', editData.value.sitio_web || '')
-  formData.append('pais', editData.value.pais || '')
-  
-  if (selectedFile.value) {
-    formData.append('avatar', selectedFile.value)
-  }
-
-  try {
-    const response = await fetch(`${import.meta.env.VITE_API_URL}/profile/update`, {
-      method: 'PUT',
-      headers: { 'Authorization': `Bearer ${token}` },
-      body: formData
-    })
-
-    const data = await response.json()
-    console.log("Respuesta del servidor:", data)
-    
-    if (response.ok) {
-      isSettingsOpen.value = false
-      await fetchProfileData(route.params.username)
-    }
-  } catch{
-    // Error silencioso para ESLint
-  }
-}
-
-onMounted(() => fetchProfileData(route.params.username))
-</script>

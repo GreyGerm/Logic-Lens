@@ -3,7 +3,8 @@ const fs = require('fs').promises;
 const fsSync = require('fs');
 const path = require('path');
 const { ExecutionQueue } = require('../models/ColaExecuter');
-const templates = require('../config/dockerConfig');
+const { wrapCode } = require('../config/dockerConfig');
+const {pool} = require('../config/bd');
 
 const Queue = new ExecutionQueue();
 let activeprocessing = 0;
@@ -13,59 +14,75 @@ const MAX_CONCURRENT_EXECUTIONS = 3;
 const langMap = {
     python: { ext: 'py', cmd: (f) => `python3 ${f}` },
     javascript: { ext: 'js', cmd: (f) => `node ${f}` },
-    cpp: { ext: 'cpp', cmd: (f) => `g++ -O3 ${f} -o out && ./out` },
-    java: { ext: 'java', cmd: (f) => `javac ${f} && java Solution` },
+    cpp: { ext: 'cpp', cmd: (f) => `g++ ${f} -o /tmp/out && /tmp/out` },
+    java: { ext: 'java', cmd: (f) => `javac ${f} && java SolutionRunner` }, 
 };
 
-/**
- * Parsea el stderr para extraer métricas y limpia el output.
- */
 const resultParser = (stdout, stderr, error) => {
-    // Extraer métricas usando Regex del reporte de /usr/bin/time -v
+    // Mapeo de estados a español
+    const statusMap = {
+        'Accepted': 'ACEPTADO',
+        'Runtime Error': 'ERROR DE EJECUCIÓN',
+        'Time Limit Exceeded': 'TIEMPO LÍMITE EXCEDIDO',
+        'Wrong Answer': 'RESPUESTA INCORRECTA'
+    };
+
+    if (error && !stdout) {
+        return {
+            status: statusMap['Runtime Error'],
+            output: '[]',
+            error: stderr || error.message,
+            totalTime: 0,
+            metrics: { memory: '0 KB', cpuTime: '0s' }
+        };
+    }
+
     const memory = stderr.match(/Maximum resident set size \(kbytes\): (\d+)/)?.[1];
     const cpuTime = stderr.match(/User time \(seconds\): (\d+\.\d+)/)?.[1];
+    const cleanStderr = stderr.replace(/Command being timed:[\s\S]*$/, '').trim();
 
-    // Limpiar el stderr: eliminamos el reporte de 'time' para dejar solo errores de código
-    const cleanStderr = stderr
-        .replace(/Command being timed:[\s\S]*$/, '')
-        .trim();
+    // Determinamos si es Success o Error basándonos en el proceso
+    const baseStatus = error ? 'Runtime Error' : 'Success';
 
     return {
-        status: error ? 'Runtime Error' : 'Success',
-        output: stdout.trim(),
+        status: statusMap[baseStatus],
+        output: stdout.trim() || '[]',
         error: cleanStderr,
+        totalTime: cpuTime ? Math.round(parseFloat(cpuTime) * 1000) : 0,
         metrics: {
             memory: memory ? `${memory} KB` : '0 KB',
             cpuTime: cpuTime ? `${cpuTime}s` : '0s'
-        }
+        } 
     };
 };
 
 const DockerRunner = (folder, filename, cmd) => {
     return new Promise((resolve, reject) => {
         const containerConfigs = `--memory="128m" --cpus=".5" --rm --network none`;
-        // Ejecutamos con /usr/bin/time -v para obtener métricas reales del kernel
         const commandTime = `/usr/bin/time -v ${cmd(filename)}`;
-        const dockerCmd = `docker run ${containerConfigs} -v "${folder}:/home/runner" -w /home/runner logiclens-runner bash -c "${commandTime}"`;
+        const normalizedPath = folder.replace(/\\/g, '/').replace(/^([A-Z]):/, (match, p1) => `/${p1.toLowerCase()}`);
 
-        exec(dockerCmd, { timeout: 7000 }, async (error, stdout, stderr) => {
-            // Limpieza inmediata de archivos
-            try {
-                if (fsSync.existsSync(folder)) {
-                    await fs.rm(folder, { recursive: true, force: true });
-                }
-            } catch (e) { console.error("Error limpiando:", e); }
+        const baseCmd = cmd(filename);
+        
+        const dockerCmd = `docker run ${containerConfigs} -v "${normalizedPath}:/home/runner" -w /home/runner logiclens-runner bash -c "${commandTime}"`;
 
-            if (error && error.killed) {
-                return resolve({ 
-                    status: 'Time Limit Exceeded', 
-                    output: '', 
-                    error: 'La ejecución superó el tiempo límite (7s)' 
-                });
+        exec(dockerCmd, { timeout: 7000 }, (error, stdout, stderr) => {
+            if (error && error.message.includes('docker:')) {
+                return reject(new Error("Docker falló: " + error.message));
             }
-
-            // Procesamos el resultado con el Parser
             const processedResult = resultParser(stdout, stderr, error);
+
+            //se intenta borrar el archivo despues de su ejecución
+            setTimeout(async () => {
+                try {
+                    if (fsSync.existsSync(folder)) {
+                        await fs.rm(folder, { recursive: true, force: true });
+                    }
+                } catch (e) {
+                    console.error("Error al borrar temp:", e.message);
+                }
+            }, 200);
+
             resolve(processedResult);
         });
     });
@@ -75,55 +92,92 @@ const processQueue = async () => {
     if (activeprocessing >= MAX_CONCURRENT_EXECUTIONS || Queue.isEmpty()) return;
 
     activeprocessing++;
-    const { res, task } = Queue.dequeue();
+    const { resolve, reject, task } = Queue.dequeue(); 
 
     try {
         const result = await DockerRunner(task.folder, task.filename, task.cmd);
-        res.json(result);
+        resolve(result); 
     } catch (err) {
-        res.status(500).json({ status: 'Error', message: err.message });
+        reject(err);
     } finally {
         activeprocessing--;
         processQueue();
     }
 };
 
-const executer = async (req, res) => {
-    // Validar saturación
-    if (Queue.Queuesize() >= MAX_QUEUE_SIZE) {
-        return res.status(503).json({ message: 'Servidor saturado' });
-    }
-
-    let { code, language } = req.body;
-
-    if (!langMap[language]) {
-        return res.status(400).json({ message: 'Lenguaje no soportado' });
-    }
-
-    // Aplicar template (aquí es donde inyectarás la Class Solution después)
-    if (templates[language]) {
-        code = templates[language](code);
-    }
-
-    const config = langMap[language];
-    const execId = `exec_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
-    const execFolder = path.resolve(__dirname, '../../temp', execId); // path.resolve es más seguro
-    const filename = language === 'java' ? 'Solution.java' : `main.${config.ext}`;
-    const filepath = path.join(execFolder, filename);
-
+const internalRun = async (code, language, problemId) => {
     try {
+        const cleanId = parseInt(problemId);
+        
+        // Buscamos el nombre de la función
+        const { rows: problemaRows } = await pool.query(
+            'SELECT nombre_funcion FROM desafios WHERE id = $1', 
+            [cleanId]
+        );
+
+        // si no hay ningun problema
+        if (problemaRows.length === 0) {
+             throw new Error(`Problema con ID ${cleanId} no existe`);
+        }
+        const functionName = problemaRows[0].nombre_funcion;
+
+        // Buscamos los tests disponibles de ese problema 
+        const { rows: testCases } = await pool.query(
+            'SELECT entrada, salida_esperada FROM casos_prueba WHERE problema_id = $1',
+            [cleanId]
+        );
+        if (testCases.length === 0) throw new Error('Sin tests.');
+
+        const finalCode = wrapCode(language, code, testCases, functionName);
+                
+        const config = langMap[language];
+        const execId = `exec_${Date.now()}`;
+        const execFolder = path.resolve(__dirname, '../../temp', execId);
+        const filename = language === 'java' ? 'Solution.java' : `main.${config.ext}`;
+
         await fs.mkdir(execFolder, { recursive: true });
-        await fs.writeFile(filepath, code);
+        await fs.writeFile(path.join(execFolder, filename), finalCode);
 
-        Queue.enqueue({
-            res,
-            task: { folder: execFolder, filename, cmd: config.cmd }
+        return new Promise((resolve, reject) => {
+            Queue.enqueue({
+                resolve,
+                reject,
+                task: { folder: execFolder, filename, cmd: config.cmd }
+            });
+            processQueue();
         });
-
-        processQueue();
-    } catch (err) {
-        res.status(500).json({ message: 'Error al preparar el entorno' });
+    } catch (error) {
+        console.error("ERROR CRÍTICO EN INTERNAL RUN:", error);
+        throw error; // Re-lanzar para que 'executer' lo capture y responda al front
     }
 };
 
-module.exports = { executer };
+// Handler para el "Run Code" (POST /api/executer)
+const executer = async (req, res) => {
+    const { code, language, problemId } = req.body;
+    
+    // Validación básica de entrada
+    if (!code || !language || !problemId) {
+        return res.status(400).json({ message: "Faltan datos requeridos" });
+    }
+
+    try {
+        const result = await internalRun(code, language, problemId);
+        
+        // Si por alguna razón result es null o undefined
+        if (!result) {
+            return res.status(500).json({ status: "Error", error: "El ejecutor no devolvió respuesta" });
+        }
+        
+        return res.json(result);
+    } catch (err) {
+        console.error("CRITICAL ERROR EN EXECUTER:", err);
+        return res.status(500).json({ 
+            status: "Runtime Error", 
+            error: err.message,
+            output: "[]" 
+        });
+    }
+};
+
+module.exports = { executer, internalRun };

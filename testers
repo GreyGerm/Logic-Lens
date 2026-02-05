@@ -1,0 +1,74 @@
+https://github.com/hola
+
+Maximun Subarray
+l, r = 0, 0
+res = -99999
+Sum = 0
+while (r < len(nums)):
+    while (Sum < 0):
+        Sum -= nums[l]
+        l+=1
+    
+    Sum += nums[r]
+    res = max(res, Sum)
+    r+=1
+
+return res
+
+let l=0, r=0;
+let res = -99999;
+let sum = 0;
+while (r < nums.length) {
+    while (sum < 0) {
+        sum -= nums[l];
+        l++;
+    }
+    sum += nums[r];
+    
+    res = Math.max(res, sum);
+    r++;
+}
+return res;
+
+int l=0, r=0;
+int res = -99999;
+int sum = 0;
+while (r < nums.size()) {
+    while (sum < 0) {
+        sum -= nums[l];
+        l++;
+    }
+    sum += nums[r];
+    res = max(res, sum);
+    r++;
+}
+return res;
+
+
+
+
+
+
+
+Two Numbers
+
+vector<int> twoSum(vector<int>& nums, int target) {
+    for (int i = 0; i < nums.size(); ++i) {
+        for (int j = i + 1; j < nums.size(); ++j) {
+            if (nums[i] + nums[j] == target) {
+                return {i, j};
+            }
+        }
+    }
+    return {};
+}
+public int[] twoSum(int[] nums, int target) {
+    for (int i = 0; i < nums.length; i++) {
+        for (int j = i + 1; j < nums.length; j++) {
+            if (nums[i] + nums[j] == target) {
+                return new int[]{i, j};
+            }
+        }
+    }
+    return new int[]{};
+}

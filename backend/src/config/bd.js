@@ -4,7 +4,7 @@
  */
 const {Pool} = require('pg'); //'pg' = PostgreSQL
 
-require('dotenv').config(); //obtiene los datos del .env
+require('dotenv').config({ path: '../.env' }); //obtiene los datos del .env
 
 /**
  * Pool de conexión
@@ -15,7 +15,7 @@ const pool = new Pool({
     user: process.env.DB_USER,
     host: process.env.DB_HOST,
     database: process.env.DB_NAME,
-    password: process.env.DB_PASSWORD,
+    password: String(process.env.DB_PASSWORD), 
     port: parseInt(process.env.DB_PORT) || 5432,
     max: 20,
     idleTimeoutMillis: 30000,

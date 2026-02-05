@@ -17,7 +17,7 @@ const isSubmitting = ref(false);
 const response = ref(null);
 const activeTab = ref('description');
 const errorMessage = ref(null);
-const runtimeError = ref(null); // Nuevo estado para errores de ejecución
+const runtimeError = ref(null); 
 
 const editorOptions = {
   automaticLayout: true,
@@ -31,13 +31,13 @@ const editorOptions = {
 const route = useRoute();
 const problemId = route.params.id;
 
-// Computed para Markdown Profesional
+// Computed para el markdown del ejercicio
 const formattedDescription = computed(() => {
   if (!problem.value?.description) return '';
   const content = problem.value.description
     .replace(/\\n/g, '\n')
     .replace(/Constraints:/g, '### Constraints')
-    .replace(/Example (\d+):/g, '### Example $1'); // Resalta los ejemplos
+    .replace(/Example (\d+):/g, '### Example $1'); 
   return md.render(content);
 });
 
@@ -58,10 +58,8 @@ const parsedResults = computed(() => {
   const output = response.value?.output || response.value?.output_detalle;
   if (!output) return [];
 
-  // Caso A: El backend ya envió un objeto (común en respuestas de BD/Postgres)
   if (Array.isArray(output)) return output;
 
-  // Caso B: El backend envió un String JSON (común en ejecución directa)
   try {
     let rawOutput = String(output);
     const start = rawOutput.indexOf('[');
@@ -99,10 +97,10 @@ const loadProblem = async () => {
 const runCode = async () => {
   isRunning.value = true;
   response.value = null;
-  runtimeError.value = null; // Limpiar errores previos
+  runtimeError.value = null;
   activeTab.value = 'test-results';
   try {
-    const { data } = await axios.post(`${import.meta.env.VITE_API_URL}/executer`, {
+    const { data } = await axios.post(`${import.meta.env.VITE_API_URL}/executer`.replace(/([^:]\/)\/+/g, "$1"), {
       language: language.value,
       code: code.value,
       problemId: problemId
@@ -144,8 +142,7 @@ const submitCode = async () => {
         'time limit exceeded': 'TIEMPO LÍMITE EXCEDIDO'
     };
 
-    // Aseguramos que 'output' exista. 
-    // Si tu backend lo llamó 'output_detalle' en el submit, cámbialo abajo:
+   
     response.value = {
         ...data,
         output: data.output || data.output_detalle || "[]", 
@@ -158,7 +155,7 @@ const submitCode = async () => {
     if (status === 401 || status === 403) {
       showError("Sesión inválida o expirada.");
     } else {
-      // Si es un error de código (runtime), se muestra en la consola integrada
+      // si es un error de código (runtime), se muestra en la consola integrada
       runtimeError.value = backendMessage || "Error al procesar el envío.";
     }
   } finally {
@@ -258,43 +255,54 @@ watch(language, (newLang) => {
             </div>
 
             <div v-else-if="response" class="space-y-6">
-              <div class="flex justify-between items-center p-5 bg-slate-900 rounded-2xl text-white shadow-xl">
+              <div class="flex justify-between items-center p-5 bg-slate-900 rounded-2xl text-white shadow-xl border-b-4"
+                :class="{
+                  'border-emerald-500': response.status === 'ACEPTADO',
+                  'border-rose-500': ['ERROR DE EJECUCIÓN', 'RESPUESTA INCORRECTA'].includes(response.status),
+                  'border-amber-500': response.status === 'TIEMPO LÍMITE EXCEDIDO'
+                }">
                 <div>
-                  <p class="text-[9px] font-bold uppercase text-slate-400 mb-1 tracking-widest">Estado</p>
-                  <h3 class="text-lg font-bold" :class="{
-                    'text-emerald-500': response.status === 'ACEPTADO',
-                    'text-rose-500': ['ERROR DE EJECUCIÓN', 'RESPUESTA INCORRECTA'].includes(response.status),
-                    'text-amber-500': response.status === 'TIEMPO LÍMITE EXCEDIDO'}">
+                  <p class="text-[9px] font-bold uppercase text-slate-400 mb-1 tracking-widest">Resultado Final</p>
+                  <h3 class="text-lg font-black tracking-tight uppercase">
                     {{ response.status }}
                   </h3>
                 </div>
-                <div class="flex gap-6 items-center">
+                
+                <div class="flex gap-4 items-center">
                   <div class="text-right border-l border-slate-700 pl-4">
-                      <p class="text-[8px] text-slate-500 uppercase font-black">Memoria</p>
-                      <p class="text-sm font-bold text-slate-200">{{ response.metrics?.memory || '0 KB' }}</p>
-                  </div>
-                  <div class="text-right border-l border-slate-700 pl-4">
-                    <p class="text-3xl font-black">{{ stats.passed }}<span class="text-slate-500">/{{ stats.total }}</span></p>
-                    <p class="text-[9px] font-bold text-blue-400 uppercase tracking-widest">{{ response.totalTime }}ms</p>
+                      <p class="text-[8px] text-slate-500 uppercase font-black tracking-widest">Test Cases</p>
+                      <p class="text-2xl font-black">{{ stats.passed }}<span class="text-slate-500">/{{ stats.total }}</span></p>
                   </div>
                 </div>
-                
               </div>
 
               <div class="space-y-3">
-                <div v-for="(res, idx) in parsedResults" :key="idx" class="group border border-slate-100 rounded-xl p-4 bg-white hover:border-blue-200 hover:shadow-md transition-all">
-                  <div class="flex items-center gap-2 mb-3">
-                    <div class="w-1.5 h-1.5 rounded-full" :class="res.passed ? 'bg-emerald-500' : 'bg-rose-500'"></div>
-                    <span class="text-[10px] font-black text-slate-400 uppercase tracking-tighter">Case {{ Number(idx) + 1 }}</span>
+                <div v-for="(res, idx) in parsedResults" :key="idx" 
+                    class="group border border-slate-100 rounded-xl p-4 bg-white hover:border-blue-200 hover:shadow-md transition-all">
+                  
+                  <div class="flex items-center justify-between mb-3">
+                    <div class="flex items-center gap-2">
+                      <div class="w-2 h-2 rounded-full shadow-sm" :class="res.passed ? 'bg-emerald-500' : 'bg-rose-500'"></div>
+                      <span class="text-[10px] font-black text-slate-400 uppercase tracking-tighter">Caso {{ Number(idx) + 1 }}</span>
+                    </div>
+                    <span :class="res.passed ? 'text-emerald-600' : 'text-rose-600'" class="text-[9px] font-black uppercase tracking-widest">
+                      {{ res.passed ? 'Pasado' : 'Fallado' }}
+                    </span>
                   </div>
+
                   <div class="grid grid-cols-2 gap-4">
                     <div>
-                      <p class="text-[8px] font-bold text-slate-400 uppercase mb-1">Expected</p>
-                      <code class="text-[11px] block p-2 bg-slate-50 rounded-lg text-slate-600 font-mono">{{ res.expected }}</code>
+                      <p class="text-[8px] font-bold text-slate-400 uppercase mb-1 ml-1">Esperado</p>
+                      <code class="text-[11px] block p-2.5 bg-slate-50 rounded-lg text-slate-600 font-mono border border-slate-100">
+                        {{ res.expected }}
+                      </code>
                     </div>
                     <div>
-                      <p class="text-[8px] font-bold text-slate-400 uppercase mb-1">Actual</p>
-                      <code class="text-[11px] block p-2 rounded-lg font-mono" :class="res.passed ? 'bg-emerald-50 text-emerald-700' : 'bg-rose-50 text-rose-700'">{{ res.actual }}</code>
+                      <p class="text-[8px] font-bold text-slate-400 uppercase mb-1 ml-1">Obtenido</p>
+                      <code class="text-[11px] block p-2.5 rounded-lg font-mono border" 
+                            :class="res.passed ? 'bg-emerald-50/50 text-emerald-700 border-emerald-100' : 'bg-rose-50/50 text-rose-700 border-rose-100'">
+                        {{ res.actual }}
+                      </code>
                     </div>
                   </div>
                 </div>

@@ -1,13 +1,16 @@
 import { ref } from 'vue'
 import axios from 'axios'
 
+//exportamos la funcion de useProfile para mostrar el perfil
 export function useProfile() {
+    //constantes para revisar los estados en el perfil
     const user = ref(null)
     const submissions = ref([])
     const isLoading = ref(true)
     const isSettingsOpen = ref(false) 
     const isSaving = ref(false)
 
+    
     const fetchProfileData = async (username) => {
         if (!username) return
         isLoading.value = true

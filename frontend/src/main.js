@@ -1,3 +1,5 @@
+//Inicio del archivo de vue y montaje de la app
+
 import './assets/style.css'
 
 import { createApp } from 'vue'

@@ -6,13 +6,13 @@ import axios from 'axios';
 const activeTab = ref('users'); // 'users', 'content', 'create-problem'
 const isLoading = ref(false);
 
-// --- SECCIÓN USUARIOS ---
+// seccion usuarios
 const users = ref([]);
 const fetchUsers = async () => {
     try {
-        const { data } = await axios.get('/api/admin/users');
+        const { data } = await axios.get(`${import.meta.env.VITE_API_URL}/admin/users`);
         users.value = data;
-    } catch (e) { console.error("Error fetching users"); }
+    } catch (e) { console.error("Error fetching users " + e.message); }
 };
 
 // --- SECCIÓN CONTENIDO (TEMAS/TEORÍA) ---
@@ -27,7 +27,7 @@ const saveTema = async () => {
         temas.value.push(res.data);
         showTemaModal.value = false;
         newTema.value = { nombre: '', descripcion: '' };
-    } catch (err) { alert("Error al crear tema"); }
+    } catch (err) { alert("Error al crear tema" + err.message); }
 };
 
 // --- SECCIÓN CREAR PROBLEMA (LEETCODE STYLE) ---
@@ -101,7 +101,7 @@ onMounted(async () => {
                     <p class="text-slate-500 text-sm">Control de acceso y moderación de cuentas.</p>
                 </header>
 
-                <div class="bg-white border border-slate-200 rounded-[32px] overflow-hidden shadow-sm">
+                <div class="bg-white border border-slate-200 rounded-4xl overflow-hidden shadow-sm">
                     <table class="w-full text-left border-collapse">
                         <thead>
                             <tr class="bg-slate-50/50 border-b border-slate-100">
@@ -115,10 +115,10 @@ onMounted(async () => {
                                 <td class="px-8 py-5">
                                     <div class="flex items-center gap-4">
                                         <div class="w-10 h-10 bg-indigo-100 rounded-2xl flex items-center justify-center font-black text-indigo-600">
-                                            {{ u.nombre.charAt(0) }}
+                                            {{ u.nombre_usuario.charAt(0) }}
                                         </div>
                                         <div>
-                                            <p class="text-sm font-black text-slate-800">{{ u.nombre }}</p>
+                                            <p class="text-sm font-black text-slate-800">{{ u.nombre_usuario }}</p>
                                             <p class="text-[11px] font-medium text-slate-400">{{ u.correo }}</p>
                                         </div>
                                     </div>
