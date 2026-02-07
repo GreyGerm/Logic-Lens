@@ -1,5 +1,9 @@
 # LOGIC LENS: Online Judge & Learning Platform
 
+![NodeJS](https://img.shields.io/badge/node.js-6DA55F?style=for-the-badge&logo=node.js&logoColor=white)
+![Vue.js](https://img.shields.io/badge/vuejs-%2335495e.svg?style=for-the-badge&logo=vuedotjs&logoColor=%234FC08D)
+![Docker](https://img.shields.io/badge/docker-%230db7ed.svg?style=for-the-badge&logo=docker&logoColor=white)
+
 Plataforma de evaluación algorítmica y formación técnica especializada en estructuras de datos y teoría de la computación.
 
 ---
@@ -70,7 +74,7 @@ Para la correcta inicialización del entorno, es imperativo contar con:
 ---
 ### Protocolo de Instalación
 
-#### instalación deLlinux (Debian/Ubuntu)
+#### instalación de Linux (Debian/Ubuntu)
 1. Preparación del sistema
 ```bash
 sudo apt update && sudo apt install git nodejs npm docker.io postgresql
@@ -83,6 +87,19 @@ sudo usermod -aG docker $USER
 ```
 
 #### Instalación de Windows
+1. Instala todos los preparadores del sistema
+   - [Git para Windows](https://git-scm.com/install/windows)
+   - [Docker Desktop](https://www.docker.com/products/docker-desktop/) (si no tienes WSL2, instalalo junto con docker )
+   - [PostgreSQL](https://www.postgresql.org/download/windows/)
+   - [Node.js](https://nodejs.org/)
+
+2. Configuración de Docker:
+
+    Abre Docker Desktop y asegúrate de que esté iniciado antes de correr el backend. En la terminal (PowerShell o CMD), verifica con: docker --version.
+
+3. Variables de Entorno:
+
+    Asegúrate de agregar los ejecutables a las variables de entorno (PATH) durante la instalación (los instaladores de Node y Git suelen preguntar esto).
 ---
 ### Post-build de instalación
 

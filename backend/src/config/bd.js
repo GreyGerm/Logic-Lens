@@ -1,11 +1,14 @@
 /**
  * @file bd.js
+ * @description Gestión de la conexión a PostgreSQL mediante Pool de conexiones.
  * @module DataBase
  */
-const {Pool} = require('pg'); //'pg' = PostgreSQL
 
-require('dotenv').config({ path: '../.env' }); //obtiene los datos del .env
-
+//#region Configuracioens e importaciones
+const {Pool} = require('pg'); //PostgreSQL
+const path = require('path');
+require('dotenv').config({ path: path.join(__dirname, '../../../.env')}); //obtiene los datos del .env
+//#endregion
 /**
  * Pool de conexión
  * se usa un pool en vez de un cliente para hacer multiples consultas
@@ -17,9 +20,10 @@ const pool = new Pool({
     database: process.env.DB_NAME,
     password: String(process.env.DB_PASSWORD), 
     port: parseInt(process.env.DB_PORT) || 5432,
-    max: 20,
-    idleTimeoutMillis: 30000,
-    connectionTimeoutMillis: 2000,
+    // Configuraciones de rendimiento
+    max: 20,                       // Máximo de clientes simultáneos
+    idleTimeoutMillis: 30000,      // Tiempo para cerrar clientes inactivos
+    connectionTimeoutMillis: 2000, // Tiempo límite para establecer conexión
 });
 
 pool.on('error', (err)=>{

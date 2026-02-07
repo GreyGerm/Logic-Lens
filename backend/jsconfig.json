@@ -3,7 +3,11 @@
         "module": "commonjs",
         "target": "es6",
         "checkJs": true,
-        "experimentalDecorators": true
+        "experimentalDecorators": true,
+        "baseUrl": ".",
+        "paths": {
+            "@/*": ["src/*"]
+        }
     },
-    "exclude": ["node_modules"]
+    "exclude": ["node_modules", "temp"]
 }

@@ -2,7 +2,7 @@
   import SectionHero from '@/components/Home/Main/SectionHero.vue';
   import RoadMap from '@/components/Home/Main/RoadMap.vue';
   import FeaturesGrid from '@/components/Home/Main/FeaturesGrid.vue';
-import CallToAction from '@/components/Home/Main/CallToAction.vue';
+  import CallToAction from '@/components/Home/Main/CallToAction.vue';
 </script>
 
 
