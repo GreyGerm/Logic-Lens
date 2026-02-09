@@ -3,10 +3,7 @@ import { useRouter } from 'vue-router'
 import Axios from 'axios';
 
 const apiurl = (import.meta.env.VITE_API_URL) || 'http://localhost:3000';
-
-const api = Axios.create({
-    baseURL: apiurl
-});
+const api = Axios.create({ baseURL: apiurl });
 
 export function useRegisterForm() {
     const router = useRouter();
@@ -18,8 +15,22 @@ export function useRegisterForm() {
         password: '',
         confirmPassword: '',
     })
+    // estado para el mapa
+    const notification = ref({
+        show: false,
+        message: '',
+        type: 'error' // 'exitoso' | 'error'
+    });
 
-    // Propiedad calculada: verifica si las contraseñas coinciden
+    
+    //muestra el mensaje de la notificacion
+    const showMsg = (msg, type = 'error') => {
+        notification.value = { show: true, message: msg, type };
+        // Auto-cerrar después de 4 segundos
+        setTimeout(() => { notification.value.show = false; }, 10000);
+    };
+
+    // verifica si las contraseñas coinciden
     const passwordsMatch = computed(() => {
         return formData.value.password.length > 0 && formData.value.password === formData.value.confirmPassword;
     })
@@ -27,7 +38,7 @@ export function useRegisterForm() {
     // Manejador del envío del formulario de registro
     const handleSubmit = async () => {
         //Validación de contraseñas
-        if (!passwordsMatch.value) return alert('Las contraseñas no coinciden');
+        if (!passwordsMatch.value) return showMsg('Las contraseñas no coinciden','error');
             
         try {
             const response = await api.post('/auth/register', {
@@ -43,14 +54,12 @@ export function useRegisterForm() {
                 localStorage.setItem('user_token', token);
                 localStorage.setItem('user_data', JSON.stringify(user));
 
-                alert('¡Registro exitoso!');
+                showMsg('¡Registro exitoso!','exitoso');
                 
                 router.push(`/profile/${user.username}`);
             }
         } catch (error) {
-            // Esto te dirá exactamente qué dijo el servidor
-            console.error("Detalle del error:", error.response?.data);
-            alert(error.response?.data?.message || 'Error en el servidor');
+           showMsg(error.response?.data?.message || 'Error en el servidor');
         }
     }
 
@@ -58,5 +67,6 @@ export function useRegisterForm() {
         formData,
         passwordsMatch, 
         handleSubmit,
+        notification
     }
 }

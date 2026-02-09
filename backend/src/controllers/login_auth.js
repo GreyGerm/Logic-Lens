@@ -1,5 +1,6 @@
 //Se obtiene el pool, la encriptacion y el jsonwebtoken
 const {pool} = require('../config/bd');
+const {USER} = require('../config/bdQueries');
 const bcrypt = require('bcrypt');
 const jwt = require('jsonwebtoken');
 
@@ -15,13 +16,8 @@ const loginUser = async (req, res) => {
     }
 
     try {
-        
-        const query = `
-            SELECT id, nombre_usuario, correo, password_hash, rol 
-            FROM "usuarios" 
-            WHERE LOWER(nombre_usuario) = LOWER($1) OR LOWER(correo) = LOWER($1)`;
 
-        const userRes = await pool.query(query, [username]);
+        const userRes = await pool.query(USER.LOGIN_SELECT, [username]);
 
         //Si no hay ningun usuario registrado con ese nombre
         if (userRes.rows.length === 0) {
@@ -30,21 +26,21 @@ const loginUser = async (req, res) => {
 
 
         const user = userRes.rows[0];
-       
+
 
         //Verifica si tienen la misma contraseña
         const samePassword = await bcrypt.compare(password, user.password_hash);
-        
+
         if (!samePassword) {
             return res.status(400).json({ message: 'Usuario o contraseña incorrectos' });
         }
 
         // Genera el token con el rol, permite que el middleware 'adminVerification' lea el rol sin ir a la DB
         const token = jwt.sign(
-            { 
-                id: user.id, 
-                rol: user.rol 
-            }, 
+            {
+                id: user.id,
+                rol: user.rol
+            },
             process.env.JWT_SECRET,
             { expiresIn: '24h' }
         );
@@ -57,7 +53,7 @@ const loginUser = async (req, res) => {
                 id: user.id,
                 username: user.nombre_usuario,
                 email: user.correo,
-                rol: user.rol 
+                rol: user.rol
             }
         });
     } catch (err) {

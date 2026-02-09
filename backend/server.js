@@ -11,6 +11,7 @@ require('dotenv').config();
 const express = require('express');
 const cors = require('cors');
 const ApiRouter = require('./src/routes/api.js');
+const path = require('path');
 const app = express();
 //#endregion
 
@@ -28,13 +29,18 @@ app.use(cors({
     allowedHeaders: ['Content-Type','Authorization'],
     credentials: true,
 }));
+app.use((req, res, next) => {
+  res.setHeader('Cross-Origin-Resource-Policy', 'cross-origin');
+  next();
+});
 
 app.use(express.json());
+app.use('/uploads', express.static(path.join(__dirname, 'public/uploads')));
 
-/** 
+/**
  * Rutas
- * @description Prefijo global para la API REST 
-*/ 
+ * @description Prefijo global para la API REST
+*/
 app.use('/api', ApiRouter);
 
 /**
@@ -51,6 +57,5 @@ app.get('/',(_req,res)=>{
  * @fires app#listen
  */
 app.listen(PORT, ()=>{
-    console.clear();
     console.log(`El servidor está corriendo en http://localhost:${PORT}`);
 });

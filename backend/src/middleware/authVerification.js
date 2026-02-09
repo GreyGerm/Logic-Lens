@@ -9,7 +9,7 @@ const verifyToken = (req, res, next) => {
         req.user = verificado; // se guarda el ID y el rol del usuario
         next();
     } catch (error) {
-        res.status(400).json({ error: 'Token no válido' });
+        res.status(400).json({ error: 'Necesitas iniciar sesión para seguir' });
     }
 };
 

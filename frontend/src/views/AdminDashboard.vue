@@ -148,7 +148,7 @@ onMounted(async () => {
 
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
                     <div class="md:col-span-2 space-y-6">
-                        <div class="bg-white p-8 rounded-[32px] border border-slate-200 shadow-sm space-y-4">
+                        <div class="bg-white p-8 rounded-4xl border border-slate-200 shadow-sm space-y-4">
                             <div>
                                 <label class="text-[10px] font-black text-slate-400 uppercase tracking-widest ml-1">Título del Desafío</label>
                                 <input v-model="problemForm.titulo" type="text" placeholder="Ej: Suma de dos números" class="w-full mt-2 bg-slate-50 border-none rounded-2xl px-5 py-4 text-sm font-bold focus:ring-2 focus:ring-indigo-500/20 outline-none">
@@ -159,7 +159,7 @@ onMounted(async () => {
                             </div>
                         </div>
 
-                        <div class="bg-white p-8 rounded-[32px] border border-slate-200 shadow-sm">
+                        <div class="bg-white p-8 rounded-4xl border border-slate-200 shadow-sm">
                             <div class="flex justify-between items-center mb-6">
                                 <h3 class="text-sm font-black text-slate-800 uppercase tracking-tight">Casos de Prueba</h3>
                                 <button @click="addTestCase" class="text-indigo-600 font-bold text-xs hover:underline">+ Añadir Caso</button>
@@ -190,7 +190,7 @@ onMounted(async () => {
                     </div>
 
                     <div class="space-y-6">
-                        <div class="bg-white p-8 rounded-[32px] border border-slate-200 shadow-sm space-y-6">
+                        <div class="bg-white p-8 rounded-4xl border border-slate-200 shadow-sm space-y-6">
                             <div>
                                 <label class="text-[10px] font-black text-slate-400 uppercase tracking-widest">Tema / Categoría</label>
                                 <select v-model="problemForm.id_tema" class="w-full mt-2 bg-slate-50 border-none rounded-xl px-4 py-3 text-sm font-bold outline-none">
@@ -219,7 +219,7 @@ onMounted(async () => {
                 </div>
 
                 <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
-                    <div class="bg-white p-8 rounded-[32px] border border-slate-200 shadow-sm">
+                    <div class="bg-white p-8 rounded-4xl border border-slate-200 shadow-sm">
                         <h3 class="text-xs font-black text-slate-400 uppercase tracking-widest mb-6">Categorías Existentes</h3>
                         <div class="space-y-3">
                             <div v-for="t in temas" :key="t.id_tema" class="p-4 bg-slate-50 rounded-2xl flex justify-between items-center">

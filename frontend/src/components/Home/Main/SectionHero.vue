@@ -15,9 +15,11 @@ const textoEscrito = ref('');
 const velocidadEscritura = 65;
 
 const novedades = [
-  { id: 1, date: '05 FEB', title: 'Módulo de Grafos', desc: 'Visualización interactiva para Dijkstra.' },
-  { id: 2, date: '01 FEB', title: 'Nueva Sandbox C++', desc: 'Ejecución optimizada con aislamiento total.' },
-  { id: 3, date: '28 ENE', title: 'Soporte Python 3.12', desc: 'Nuevas librerías de análisis de datos incluidas.' }
+  { id: 1, date: '09 FEB', title: 'Bugs arreglados del compilador', desc: 'Arreglamos los errores más comunes del compilador.' },
+  { id: 2, date: '08 FEB', title: 'Soporte Javascript', desc: 'Nueva implementación de javascript en los desafios.' },
+  { id: 3, date: '05 FEB', title: 'Agregamos mas desafios!', desc: 'Se agregaron desafios mas difíciles y complejos.' },
+  { id: 4, date: '01 FEB', title: 'Nueva Sandbox C++', desc: 'Ejecución optimizada con aislamiento total.' },
+  { id: 5, date: '28 ENE', title: 'Soporte Python 3.12', desc: 'Nuevas librerías de análisis de datos incluidas.' }
 ]
 
 const Escritor = (index = 0) => {
@@ -43,37 +45,37 @@ onUnmounted(() => {
 
 <template>
   <section class="relative min-h-screen flex items-center bg-slate-50 overflow-hidden pt-12 pb-12 md:pt-6 md:pb-32">
-    
+
     <div class="absolute inset-0 z-0">
       <div class="absolute inset-0 bg-linear-to-r from-blue-100/95 via-slate-100/60 to-indigo-300/60 z-10"></div>
       <img :src="fondos[fondoActualIndex]" class="w-full h-full object-cover opacity-50 transition-opacity duration-1000" alt="Background" />
     </div>
 
     <div class="relative z-20 max-w-7xl mx-auto px-4 md:px-6 w-full">
-      
+
       <div class="flex justify-center lg:justify-start mb-6 md:mb-10">
         <div class="inline-flex items-center gap-2 md:gap-3 px-3 py-1.5 md:px-4 md:py-2 bg-white/90 border border-slate-200 rounded-full md:rounded-xl backdrop-blur-md shadow-lg shadow-indigo-100/50">
           <span class="relative flex h-2 w-2 md:h-3 md:w-3">
             <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-indigo-400 opacity-75"></span>
             <span class="relative inline-flex rounded-full h-2 w-2 md:h-3 md:w-3 bg-indigo-600"></span>
           </span>
-          <span class="text-slate-800 text-[10px] md:text-xs font-black uppercase tracking-widest">Beta 2.0</span>
+          <span class="text-slate-800 text-[10px] md:text-xs font-black uppercase tracking-widest">Beta 2.2</span>
         </div>
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-        
+
         <div class="lg:col-span-7 text-center lg:text-left">
           <h2 class="text-indigo-600 font-mono pb-2 md:pb-6 text-xl md:text-4xl font-black tracking-tight drop-shadow-sm min-h-12">
             {{ textoEscrito }}<span class="animate-pulse">|</span>
           </h2>
-          
+
           <h1 class="animate-slide-in-left text-4xl md:text-6xl lg:text-[72px] font-black text-slate-900 leading-[1.1] mb-6 md:mb-8 tracking-tighter">
             Domina las <br class="hidden md:block"/>
             <span class="text-indigo-500">Estructuras de Datos</span> <br class="hidden md:block"/>
             y <span class="text-indigo-500">Algoritmos</span>
           </h1>
-          
+
           <p class="text-base md:text-xl text-slate-800 leading-relaxed mb-8 md:mb-10 max-w-2xl mx-auto lg:mx-0 font-bold">
             Aprende los fundamentos sólidos mediante lecciones y soluciones de ejercicios prácticos.
           </p>
@@ -83,23 +85,23 @@ onUnmounted(() => {
               Comenzar ahora
             </router-link>
             <router-link to="/problems-set" class="px-8 py-4 bg-white text-slate-700 text-center border-2 border-slate-100 font-bold rounded-2xl hover:bg-slate-50 transition-all shadow-sm">
-              Ver problemas
+              Ver desafios
             </router-link>
           </div>
         </div>
 
         <div class="lg:col-span-5 flex justify-center lg:justify-end items-start w-full">
           <div class="animate-fade-in bg-white/95 border-2 md:border-4 border-slate-200 rounded-3xl md:rounded-[2.5rem] p-5 md:p-8 backdrop-blur-xl shadow-2xl shadow-indigo-200/40 w-full max-w-md">
-            
+
             <div class="flex items-center justify-between mb-6 md:mb-8 border-b border-slate-100 pb-4 md:pb-5">
               <h3 class="text-slate-800 font-bold text-base md:text-lg">
                 Novedades del Sistema
               </h3>
-              <span class="text-indigo-600 text-[10px] md:text-xs font-bold font-mono bg-indigo-50 px-2 py-1 rounded-full border border-indigo-100">v2.0.4</span>
+              <span class="text-indigo-600 text-[10px] md:text-xs font-bold font-mono bg-indigo-50 px-2 py-1 rounded-full border border-indigo-100">v2.2.0</span>
             </div>
 
             <ul class="space-y-4 md:space-y-6 max-h-64 md:max-h-80 overflow-y-auto pr-2 md:pr-4 custom-scrollbar">
-              <li v-for="news in novedades.slice(0, 5)" :key="news.id" class="flex gap-3 md:gap-5 group">
+              <li v-for="news in novedades.slice(0, 4)" :key="news.id" class="flex gap-3 md:gap-5 group">
                 <div class="shrink-0 w-1 h-auto bg-slate-200 group-hover:bg-indigo-500 transition-all duration-500 rounded-full"></div>
                 <div>
                   <div class="flex items-center gap-2 mb-1 md:mb-2">
@@ -121,7 +123,7 @@ onUnmounted(() => {
     </div>
     <div class="absolute bottom-0 left-0 w-full h-32 bg-linear-to-t from-slate-50 via-slate-50/40 to-transparent z-30"></div>
   </section>
-  
+
 </template>
 
 <style scoped>

@@ -2,13 +2,13 @@
   import { ref, computed } from 'vue';
   import { useProblemData } from '@/utils/problem-data';
 
-  const { 
+  const {
     problems,
     searchQuery,
     error,
-    filteredProblems, 
-    easyCount, 
-    mediumCount, 
+    filteredProblems,
+    easyCount,
+    mediumCount,
     hardCount,
   } = useProblemData();
 
@@ -19,7 +19,7 @@
   const finalFilteredProblems = computed(() => {
     const list = filteredProblems.value || [];
     if (selectedDifficulty.value === 'all') return list;
-    
+
     return list.filter(p => {
       const diff = p.difficulty?.toLowerCase();
       if (selectedDifficulty.value === 'facil') return ['fácil', 'easy', 'facil'].includes(diff);
@@ -33,11 +33,11 @@
 <template>
   <div class="min-h-screen bg-slate-50 py-8 px-4 md:px-6 lg:px-8">
     <div class="mx-auto max-w-7xl">
-      
+
       <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8 items-end">
-        
+
         <div class="lg:col-span-2 flex flex-wrap gap-4">
-          <button 
+          <button
             @click="selectedDifficulty = 'all'"
             class="flex-1 min-w-30 bg-white p-4 rounded-xl border transition-all shadow-sm hover:shadow-md"
             :class="selectedDifficulty === 'all' ? 'border-blue-500 ring-2 ring-blue-50' : 'border-gray-100'"
@@ -46,8 +46,8 @@
             <p class="text-2xl font-bold text-gray-900">{{ problems?.length || 0 }}</p>
           </button>
 
-          <button 
-            v-for="(count, label) in { facil: easyCount, medio: mediumCount, dificil: hardCount }" 
+          <button
+            v-for="(count, label) in { facil: easyCount, medio: mediumCount, dificil: hardCount }"
             :key="label"
             @click="selectedDifficulty = label"
             class="flex-1 min-w-30 bg-white p-4 rounded-xl border transition-all shadow-sm hover:shadow-md"
@@ -60,7 +60,7 @@
           >
             <p class="text-[10px] uppercase tracking-wider font-bold text-gray-400 mb-1">{{ label }}</p>
             <p class="text-2xl font-bold" :class="[
-              label === 'facil' ? 'text-green-600' : 
+              label === 'facil' ? 'text-green-600' :
               label === 'medio' ? 'text-yellow-600' : 'text-red-600'
             ]">{{ count }}</p>
           </button>
@@ -94,7 +94,7 @@
           <div
             v-for="(problem, index) in finalFilteredProblems"
             :key="problem.id || index"
-            @click="$router.push(`/problem/${problem.id}`)" 
+            @click="$router.push(`/problem/${problem.id}`)"
             class="grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-0 px-6 py-5 hover:bg-slate-50 transition-colors cursor-pointer group"
           >
             <div class="md:col-span-6 flex items-center gap-4">
@@ -125,7 +125,7 @@
             </div>
 
             <div class="md:col-span-3 flex flex-wrap gap-1.5 items-center">
-              <span v-for="tag in problem.tags?.slice(0, 3)" :key="tag" 
+              <span v-for="tag in problem.tags?.slice(0, 3)" :key="tag"
                 class="px-2 py-0.5 text-[10px] bg-slate-100 text-slate-600 rounded font-semibold border border-slate-200">
                 {{ tag }}
               </span>
@@ -143,7 +143,7 @@
         <div v-else class="px-6 py-24 text-center">
           <h3 class="text-xl font-bold text-gray-900 mb-2">Sin resultados</h3>
           <p class="text-gray-500 max-w-xs mx-auto text-sm">
-            No encontramos problemas que coincidan con tu búsqueda o el filtro seleccionado.
+            No encontramos desafios que coincidan con tu búsqueda o el filtro seleccionado.
           </p>
           <button @click="selectedDifficulty = 'all'; searchQuery = ''" class="mt-6 text-blue-600 text-sm font-bold hover:underline">
             Restablecer todos los filtros

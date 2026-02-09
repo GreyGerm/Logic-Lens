@@ -1,38 +1,49 @@
 <script setup>
-import { ref } from 'vue'
+import { ref, nextTick} from 'vue'
 import Login from '@/components/Auth/LoginForm.vue'
 import Register from '@/components/Auth/RegisterForm.vue'
 import ForgotPassword from '@/components/Auth/ForgotPassword.vue'
+import { RouterLink } from 'vue-router'
 
 const currentView = ref('login')
 
-const setView = (view) => {
+const setView = async (view) => {
   currentView.value = view
+  await nextTick()
+
+  const offset = view === 'register' ? window.innerHeight * 0.035 : 0;
+
+  window.scrollTo({
+    top: offset,
+    behavior: 'smooth'
+  })
 }
 </script>
 
 <template>
-  <div class="min-h-screen flex items-center justify-center py-6 px-4 auth-background">
-    <div class="w-full max-w-sm">
-      
-      <div class="bg-white/95 backdrop-blur-sm shadow-2xl rounded-2xl border border-gray-100 overflow-hidden flex flex-col justify-center">
+  <div class="min-h-screen flex justify-center items-start md:items-center py-12 px-4 auth-background transition-all duration-700">
+
+    <div class="w-full transition-all duration-500 ease-in-out"
+        :class="currentView === 'register' ? 'max-w-4xl' : 'max-w-sm'">
+
+      <div class="bg-white/95 backdrop-blur-sm shadow-2xl rounded-3xl border border-gray-100 overflow-hidden">
         <Transition name="fade-slide" mode="out-in">
-          <div :key="currentView" class="flex-1 flex flex-col justify-center p-2">
-            
-            <Login 
-              v-if="currentView === 'login'" 
-              @switchToRegister="setView('register')" 
-              @forgotPassword="setView('forgot')" 
+          <div :key="currentView" class="p-4 md:p-2">
+
+            <Login
+              v-if="currentView === 'login'"
+              @switchToRegister="setView('register')"
+              @forgotPassword="setView('forgot')"
             />
 
-            <Register 
-              v-else-if="currentView === 'register'" 
-              @switchToLogin="setView('login')" 
+            <Register
+              v-else-if="currentView === 'register'"
+              @switchToLogin="setView('login')"
             />
 
-            <ForgotPassword 
-              v-else 
-              @switchToLogin="setView('login')" 
+            <ForgotPassword
+              v-else
+              @switchToLogin="setView('login')"
             />
 
           </div>
@@ -41,8 +52,8 @@ const setView = (view) => {
 
       <p class="text-center text-sm text-gray-300 mt-8">
         Al continuar, aceptas nuestros
-        <a href="#" class="text-blue-400 hover:underline">Términos</a> y 
-        <a href="#" class="text-blue-400 hover:underline">Privacidad</a>
+        <RouterLink to="/termsAndConditions" class="text-blue-400 hover:underline">Términos</RouterLink> y
+        <RouterLink to="/termsAndConditions" class="text-blue-400 hover:underline">Privacidad</RouterLink>
       </p>
     </div>
   </div>

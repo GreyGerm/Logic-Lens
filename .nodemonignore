@@ -1,0 +1,4 @@
+temp/*
+src/temp/*
+node_modules/*
+*.test.js

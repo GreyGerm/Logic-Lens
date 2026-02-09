@@ -8,7 +8,7 @@ export function useUpdateProfile(user, fetchProfileData, username) {
     const previewUrl = ref(null);
 
     const editData = ref({
-        bio: '', github_url: '', twitter_url: '', sitio_web: '', pais: '', lenguaje_preferido: 'javascript', es_privado: false 
+        bio: '', github_url: '', twitter_url: '', sitio_web: '', pais: '', lenguaje_preferido: 'javascript', es_privado: false, avatar_url: ''
     });
 
     const syncData = () => {

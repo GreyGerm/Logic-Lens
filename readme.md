@@ -17,7 +17,7 @@ Logic Lens es un sistema de alto rendimiento diseñado para el entrenamiento en 
 El sistema se fundamenta en tres pilares principales:
 
 1.  **Fundamentos Teóricos:** Módulos detallados sobre estructuras de datos, complejidad algorítmica y patrones de diseño.
-2.  **Entrenamiento Práctico:** Resolución de problemas clasificados por dificultad y categoría (Greedy, Dynamic Programming, Graph Theory, etc.).
+2.  **Entrenamiento Práctico:** Resolución de desafios clasificados por dificultad y categoría (Greedy, Dynamic Programming, Graph Theory, etc.).
 3.  **Análisis de Eficiencia:** Evaluación del código basada en métricas de tiempo ($O(n)$) y uso de memoria.
 
 ## Especificaciones del Stack tecnologico usado

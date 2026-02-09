@@ -7,34 +7,38 @@ import { useUpdateProfile } from '@/utils/useUpdateProfile';
 
 const route = useRoute()
 const authStore = useAuthStore()
-const {user, submissions, isLoading, fetchProfileData} = useProfile();
+const { user, submissions, isLoading, fetchProfileData } = useProfile();
 
+// Extraemos selectedFile del composable para poder usarlo en handleFileChange
 const {
-  isSettingsOpen, isSaving, editData, fileInput, previewUrl, 
-  syncData, handleUpdate 
+  isSettingsOpen, isSaving, editData, fileInput, previewUrl,
+  selectedFile, syncData, handleUpdate
 } = useUpdateProfile(user, fetchProfileData, route.params.username)
 
-const isOwner = computed(()=>{
+const isOwner = computed(() => {
   const sessionUser = authStore.user?.username || authStore.user?.nombre_usuario
   return String(sessionUser).toLowerCase() === String(route.params.username).toLowerCase();
 })
 
-watch(isSettingsOpen, (open) =>{if (open) syncData()})
+watch(isSettingsOpen, (open) => { if (open) syncData() })
 
 const triggerFileInput = () => fileInput.value?.click();
-const handleFileChange =(e) => {
-  const file = e.target.files[0];
-  if(file){
-    previewUrl.value = URL.createObjectURL(file)
-  }
-}
 
-onMounted(()=> fetchProfileData(route.params.username));
-</script> 
+const handleFileChange = (e) => {
+  const file = e.target.files[0];
+  if (file) {
+    // Ahora 'selectedFile' ya existe aquí porque lo trajimos de useUpdateProfile
+    selectedFile.value = file;
+    previewUrl.value = URL.createObjectURL(file);
+  }
+};
+
+onMounted(() => fetchProfileData(route.params.username));
+</script>
 
 <template>
   <div class="min-h-screen bg-slate-50 text-slate-600 font-sans">
-    
+
     <div class="h-24 w-full bg-[#1e293b] border-b-4 border-indigo-500 -mb-12">
     </div>
 
@@ -44,19 +48,19 @@ onMounted(()=> fetchProfileData(route.params.username));
 
     <main v-else-if="user" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
-        
+
         <aside class="lg:col-span-4 space-y-6">
           <div class="bg-white border-2 border-slate-200 rounded-2xl p-8 shadow-sm">
             <div class="flex flex-col items-center">
-              
+
               <div class="relative">
-                <img 
-                  :src="user.avatarUrl || 'https://api.dicebear.com/7.x/avataaars/svg?seed=' + user.username" 
+                <img
+                  :src="user.avatarUrl || 'https://api.dicebear.com/7.x/avataaars/svg?seed=' + user.username"
                   class="w-32 h-32 rounded-2xl object-cover bg-slate-100 border-2 border-slate-200"
                 >
-                <button 
-                  v-if="isOwner" 
-                  @click="isSettingsOpen = true" 
+                <button
+                  v-if="isOwner"
+                  @click="isSettingsOpen = true"
                   class="absolute -bottom-2 -right-2 p-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 active:scale-90 active:bg-indigo-800 transition-all shadow-lg border-2 border-white z-30 cursor-pointer"
                 >
                   <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -69,17 +73,17 @@ onMounted(()=> fetchProfileData(route.params.username));
               <p class="mt-4 text-slate-500 text-center text-sm italic">
                 "{{ user.bio || 'Sin biografía disponible.' }}"
               </p>
-                            
+
               <span class="mt-1 px-2 py-0.5 bg-indigo-100 text-indigo-700 text-[10px] font-bold rounded uppercase">
                 {{ user.lenguaje_preferido || 'Sin lenguaje' }}
               </span>
               <div class="flex justify-center gap-4 mt-4">
-                <a v-if="user.github_url" 
+                <a v-if="user.github_url"
                   :href="user.github_url" target="_blank" class="text-slate-400 hover:text-indigo-600">
                   <i class="fab fa-github text-xl"></i>
                 </a>
 
-                <a v-if="user.twitter_url" 
+                <a v-if="user.twitter_url"
                   :href="user.twitter_url" target="_blank" class="text-slate-400 hover:text-sky-400">
                   <i class="fab fa-twitter text-xl"></i>
                 </a>
@@ -111,23 +115,29 @@ onMounted(()=> fetchProfileData(route.params.username));
             </h2>
 
             <div v-if="submissions.length" class="space-y-3">
-              <div v-for="sub in submissions" :key="sub.id" 
-                   class="flex items-center justify-between p-4 bg-white border border-slate-200 rounded-xl hover:border-indigo-300 transition-all cursor-default">
+              <div v-for="sub in submissions" :key="sub.id" class="group flex items-center justify-between p-4 bg-white border border-slate-200 rounded-xl hover:border-indigo-400 hover:shadow-md transition-all">
                 <div class="flex items-center gap-4">
                   <div :class="[
-                    'w-10 h-10 rounded-lg flex items-center justify-center font-black text-sm',
-                    sub.points_awarded > 0 ? 'bg-emerald-500 text-white' : 'bg-rose-500 text-white'
+                    'w-12 h-12 rounded-xl flex items-center justify-center text-lg',
+                    sub.estado === 'accepted' ? 'bg-emerald-100 text-emerald-600' : 'bg-rose-100 text-rose-600'
                   ]">
-                    {{ sub.points_awarded > 0 ? '✓' : '✕' }}
+                    <i :class="sub.estado === 'accepted' ? 'fas fa-check-circle' : 'fas fa-times-circle'"></i>
                   </div>
                   <div>
-                    <h4 class="font-bold text-slate-700">{{ sub.challenge_title }}</h4>
-                    <p class="text-[10px] text-slate-400 font-bold uppercase">{{ sub.language }} • {{ new Date(sub.created_at).toLocaleDateString() }}</p>
+                    <h4 class="font-bold text-slate-800 group-hover:text-indigo-600 transition-colors">{{ sub.challenge_title }}</h4>
+                    <div class="flex items-center gap-2 mt-1">
+                      <span class="text-[10px] font-black px-2 py-0.5 rounded bg-slate-100 text-slate-500 uppercase">
+                        {{ sub.language }}
+                      </span>
+                      <span class="text-[10px] text-slate-400 font-medium">
+                        {{ new Date(sub.created_at).toLocaleDateString('es-ES', { day: '2-digit', month: 'short' }) }}
+                      </span>
+                    </div>
                   </div>
                 </div>
-                <div class="text-right font-black text-sm">
-                  <span v-if="sub.points_awarded > 0" class="text-emerald-600">+{{ sub.points_awarded }} XP</span>
-                  <span v-else class="text-slate-300 uppercase text-[10px] italic">0 XP</span>
+                <div class="text-right">
+                  <p v-if="sub.points_awarded > 0" class="text-emerald-600 font-black">+{{ sub.points_awarded }} XP</p>
+                  <p v-else class="text-slate-300 text-xs italic font-bold">REINTENTO</p>
                 </div>
               </div>
             </div>
@@ -139,7 +149,7 @@ onMounted(()=> fetchProfileData(route.params.username));
 
     <div v-if="isSettingsOpen" class="fixed inset-0 z-100 flex items-center justify-center p-4 bg-slate-900/80 backdrop-blur-md">
       <div class="bg-white rounded-3xl w-full max-w-4xl shadow-2xl flex flex-col md:flex-row overflow-hidden p-6 border-2 border-slate-200 max-h-[90vh]">
-        
+
         <div class="w-full md:w-64 bg-slate-50 p-6 border-r border-slate-200">
           <h3 class="text-xl font-black text-slate-800 mb-6">Ajustes</h3>
           <nav class="space-y-2">
@@ -163,13 +173,13 @@ onMounted(()=> fetchProfileData(route.params.username));
               <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M6 18L18 6M6 6l12 12" stroke-width="2" stroke-linecap="round"/></svg>
             </button>
           </div>
-        
+
 
         <form @submit.prevent="handleUpdate" class="space-y-8">
           <section class="grid grid-cols-1 md:grid-cols-3 gap-6">
             <div class="flex flex-col items-center">
               <div class="relative group cursor-pointer" @click="triggerFileInput">
-                <img :src="previewUrl || editData.avatar_url || '/default-avatar.png'" 
+                <img :src="previewUrl || editData.avatar_url || '/default-avatar.png'"
                       class="w-24 h-24 rounded-3xl object-cover ring-4 ring-slate-100 group-hover:brightness-75 transition-all">
                 <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
                   <i class="fas fa-camera text-white text-xl"></i>

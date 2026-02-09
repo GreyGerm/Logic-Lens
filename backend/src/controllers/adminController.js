@@ -1,11 +1,11 @@
 const bd = require('../config/bd');
+const {ADMIN} = require('../config/bdQueries');
 
 const adminController = {
     //obtener todos los usuarios
     getAllUsers: async(req, res)=>{
         try{
-            const query = `SELECT id, nombre_usuario, correo, rol, fecha_creado FROM "usuarios"`
-            const users = await bd.query(query);
+            const users = await bd.query(ADMIN.GET_ALL_USERS);
             res.json(users.rows);
         } catch (error){
             res.status(500).json({error: 'Error al obtener usuarios: ' + error.message});
@@ -14,8 +14,7 @@ const adminController = {
     //obtener los temas registrados
     getTemas: async (req, res) => {
         try {
-            const query = `SELECT id_tema, nombre FROM "Temas" ORDER BY nombre ASC`
-            const result = await bd.query(query);
+            const result = await bd.query(ADMIN.GET_TEMAS);
             res.json(result.rows);
         } catch (err) {
             res.status(500).json({ error: err.message });
@@ -25,8 +24,7 @@ const adminController = {
     createTheory: async (req, res) => {
         const { id_tema, titulo, url_externa, orden } = req.body;
         try {
-            const query = `INSERT INTO "Contenido_Teorico" (id_tema, titulo, contenido_markdown, orden) VALUES ($1, $2, $3, $4) RETURNING *` 
-            const result = await bd.query(query,
+            const result = await bd.query(ADMIN.CREATE_THEORY,
                 [id_tema, titulo, url_externa, orden || 1]
             );
             res.status(201).json(result.rows[0]);
@@ -37,15 +35,12 @@ const adminController = {
     createProblem: async (req, res) => {
         const { id_tema, titulo, enunciado_md, dificultad, pistas } = req.body;
         try {
-            const query = `
-                INSERT INTO "Problemas" (id_tema, titulo, enunciado_md, dificultad, pistas)
-                VALUES ($1, $2, $3, $4, $5) RETURNING *`;
             const values = [id_tema, titulo, enunciado_md, dificultad, JSON.stringify(pistas)];
-            const result = await bd.query(query, values);
+            const result = await bd.query(ADMIN.CREATE_PROBLEM, values);
             res.status(201).json({ message: 'Problema creado', problema: result.rows[0] });
         } catch (err) {
             res.status(500).json({ error: 'Error al crear problema: ' + err.message });
         }
     }
-    
+
 }

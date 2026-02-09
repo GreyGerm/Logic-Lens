@@ -24,13 +24,15 @@
       </div>
 
       <section class="bg-slate-50 rounded-3xl p-8 md:p-12 border border-slate-100 flex flex-col md:flex-row items-center gap-8">
-        <div class="w-32 h-32 bg-blue-100 rounded-full shrink-0 flex items-center justify-center text-3xl font-bold text-blue-600">
-          H
-        </div>
+        <img
+          src="../../public/uploads/foto.jpeg"
+          alt="Hermes"
+          class="w-32 h-32 rounded-full shrink-0 object-cover border-4 border-white shadow-sm"
+        />
         <div>
           <h3 class="text-xl font-bold text-slate-900 mb-2">Hermes</h3>
           <p class="text-blue-600 font-medium mb-4">Creador y Desarrollador Fullstack</p>
-          
+
           <div class="flex gap-4">
             <a href="https://github.com/greygerm" class="text-sm font-bold text-slate-900 hover:underline">GitHub</a>
             <a href="https://linkedin.com/in/greygerm" class="text-sm font-bold text-slate-900 hover:underline">LinkedIn</a>

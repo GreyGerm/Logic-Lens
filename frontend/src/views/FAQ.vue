@@ -9,7 +9,7 @@ const faqs = ref([
     questions: [
       { q: "¿Qué es LogicLens Judge?", a: "Es un ecosistema de aprendizaje diseñado para evaluar algoritmos en tiempo real. Proporcionamos un entorno seguro donde tu código es probado contra múltiples datasets para garantizar que no solo funcione, sino que sea eficiente.", open: true },
       { q: "¿Cómo se calculan los puntos?", a: "Los puntos se asignan basados en la dificultad (Easy: 10, Medium: 30, Hard: 100). Además, hay bonificaciones por el tiempo de ejecución y el uso optimizado de memoria en comparación con otros usuarios.", open: false },
-      { q: "¿Puedo proponer mis propios problemas?", a: "¡Por supuesto! En el panel de usuario encontrarás una sección de 'Colaboración' donde puedes enviar propuestas en formato Markdown.", open: false }
+      { q: "¿Puedo proponer mis propios desafios?", a: "¡Por supuesto! En el panel de usuario encontrarás una sección de 'Colaboración' donde puedes enviar propuestas en formato Markdown.", open: false }
     ]
   },
   {
@@ -61,8 +61,8 @@ const scrollToCategory = (id) => {
       <div></div>
 
       <nav class="flex-1">
-        <button 
-          v-for="group in faqs" 
+        <button
+          v-for="group in faqs"
           :key="group.id"
           @click="scrollToCategory(group.id)"
           class="w-full flex items-center gap-3 px-4 py-3 rounded-xl font-semibold text-slate-600 hover:bg-slate-50 hover:text-blue-600 transition-all group"
@@ -101,7 +101,7 @@ const scrollToCategory = (id) => {
         <div class="mb-16">
           <h1 class="text-4xl font-black text-slate-900 mb-4 tracking-tight">¿En qué podemos ayudarte?</h1>
           <p class="text-slate-500 text-lg max-w-2xl leading-relaxed">
-            Explora nuestra documentación detallada sobre el funcionamiento del Juez de LogicLens, 
+            Explora nuestra documentación detallada sobre el funcionamiento del Juez de LogicLens,
             reglas de competencia y configuraciones técnicas.
           </p>
         </div>
@@ -109,8 +109,8 @@ const scrollToCategory = (id) => {
         <div class="relative mb-20 group">
           <div class="absolute -inset-1 bg-linear-to-r from-blue-600 to-indigo-600 rounded-2xl blur opacity-10 group-focus-within:opacity-25 transition duration-1000"></div>
           <div class="relative">
-            <input 
-              type="text" 
+            <input
+              type="text"
               placeholder="Ej: ¿Cómo evitar un TLE?"
               class="w-full bg-white border border-slate-200 rounded-2xl px-14 py-5 text-slate-700 outline-none focus:border-blue-500 transition-all shadow-sm"
             >
@@ -127,12 +127,12 @@ const scrollToCategory = (id) => {
           </div>
 
           <div class="grid gap-4">
-            <div 
-              v-for="item in group.questions" 
+            <div
+              v-for="item in group.questions"
               :key="item.q"
               class="group bg-white border border-slate-200 rounded-2xl hover:border-blue-300 transition-all duration-300"
             >
-              <button 
+              <button
                 @click="item.open = !item.open"
                 class="w-full p-6 text-left flex justify-between items-center"
               >
@@ -143,7 +143,7 @@ const scrollToCategory = (id) => {
                   </svg>
                 </div>
               </button>
-              
+
               <transition
                 enter-active-class="transition-all duration-300 ease-out"
                 enter-from-class="max-h-0 opacity-0"

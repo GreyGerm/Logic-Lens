@@ -28,6 +28,23 @@ const data = termsAndConditions;
 </script>
 
 <style scoped>
+
+html {
+  scroll-behavior: smooth;
+}
+
+.sidebar a {
+  transition: all 0.2s ease;
+  border-left: 2px solid transparent;
+  padding-left: 10px;
+}
+
+/* Para que el contenido no quede pegado al borde en móviles */
+.content section {
+  margin-bottom: 60px;
+}
+
+
 .legal-container {
   display: flex;
   max-width: 1000px;
@@ -57,7 +74,7 @@ const data = termsAndConditions;
 }
 
 .sidebar a:hover {
-  color: #42b883; /* Color verde Vue */
+  color: #42b883;
 }
 
 .content {
